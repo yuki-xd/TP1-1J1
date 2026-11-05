@@ -5,7 +5,7 @@ function initJeu() {
   oContexte.fillStyle = "#356689";
   oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
   oContexte.globalAlpha = 0.1;
-  oContexte.drawImage(oImageBG, 0, 0, nLargeurCanvas, nHauteurCanvas);
+  oContexte.drawImage(oImageBGJeu, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
   dessinerTitre();
   CartePlacement();
