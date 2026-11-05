@@ -1,0 +1,170 @@
+// =============================================================================
+// INIT JEU ==> 1 TIME WHEN CALLED
+// =============================================================================
+function initJeu() {
+  oContexte.fillStyle = "#356689";
+  oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+  oContexte.globalAlpha = 0.1;
+  oContexte.drawImage(oImageBG, 0, 0, nLargeurCanvas, nHauteurCanvas);
+  oContexte.globalAlpha = 1;
+  dessinerTitre();
+  CartePlacement();
+}
+
+// =============================================================================
+// AFFICHER JEU ==> KEEP REFRESH
+// =============================================================================
+function afficherJeu() {
+  dessinerTemps();
+  dessinerScore();
+  detectCarte();
+
+  function detectCarte() {
+    let nPositionInList = 0;
+    let nListLenght = listePositionCards2.lenght;
+    console.log(nPositionInList + " " + nListLenght);
+    while (nPositionInList <= nListLenght) {
+      console.log(nPositionInList);
+      nPositionInList++;
+    }
+  }
+
+  // ===========================================================================
+  // PLACE CARDS
+  // ===========================================================================
+
+  // debugger;
+
+  // for (bPlaceCardsRow = 0; bPlaceCardsRow < 6; bPlaceCardsRow++) {
+  //   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
+  // }
+
+  // for (bPlaceCardsRow = 0; bPlaceCardsRow < listePositionCards.length; bPlaceCardsRow++) {
+  //   // oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
+  //   oContexte.drawImage(oImageBackCard, oCarte.x, oCarte.y, oCarte.width, oCarte.height);
+  // }
+
+  // =============================================================================
+  // let listePositionCards = [
+  //   // ----- ROW 1 --------------------------------------------------------------------
+  //   { x: 175, y: 150 },
+  //   { x: 330, y: 150 },
+  //   { x: 490, y: 150 },
+  //   { x: 650, y: 150 },
+  //   { x: 810, y: 150 },
+  //   { x: 970, y: 150 },
+  //   // ----- ROW 2 --------------------------------------------------------------------
+  //   { x: 175, y: 310 },
+  //   { x: 330, y: 310 },
+  //   { x: 490, y: 310 },
+  //   { x: 650, y: 310 },
+  //   { x: 810, y: 310 },
+  //   { x: 970, y: 310 },
+  //   // ----- ROW 3 --------------------------------------------------------------------
+  //   { x: 175, y: 470 },
+  //   { x: 330, y: 470 },
+  //   { x: 490, y: 470 },
+  //   { x: 650, y: 470 },
+  //   { x: 810, y: 470 },
+  //   { x: 970, y: 470 },
+  //   // ----- ROW 4 --------------------------------------------------------------------
+  //   { x: 175, y: 630 },
+  //   { x: 330, y: 630 },
+  //   { x: 490, y: 630 },
+  //   { x: 650, y: 630 },
+  //   { x: 810, y: 630 },
+  //   { x: 970, y: 630 },
+  //   // -------------------------------------------------------------------------
+  // ];
+  // =============================================================================
+
+  // =============================================================================
+  // WAIT FOR MUSIC DELAY TO PLACE CARDS
+  // =============================================================================
+  // while (bPlaceCardsRow <= 6) {
+  //   oAudioFlipCard.play();
+  //   if (minuterieJeu >= 100) {
+  //     if (minuterieJeu <= 110) {
+  //       oContexte.globalAlpha = (minuterieJeu - 100) / 10;
+  //     }
+  //     oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y, oCarte.width, oCarte.height);
+  //     oContexte.globalAlpha = 1;
+  //   }
+
+  //   if (minuterieJeu >= 120) {
+  //     if (minuterieJeu <= 130) {
+  //       oContexte.globalAlpha = (minuterieJeu - 120) / 10;
+  //     }
+  //     oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160, oCarte.width, oCarte.height);
+
+  //     oContexte.globalAlpha = 1;
+  //   }
+
+  //   if (minuterieJeu >= 140) {
+  //     if (minuterieJeu <= 150) {
+  //       oContexte.globalAlpha = (minuterieJeu - 140) / 10;
+  //     }
+  //     oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 320, oCarte.width, oCarte.height);
+
+  //     oContexte.globalAlpha = 1;
+  //   }
+
+  //   if (minuterieJeu >= 160) {
+  //     if (minuterieJeu <= 170) {
+  //       oContexte.globalAlpha = (minuterieJeu - 160) / 10;
+  //     }
+  //     oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 480, oCarte.width, oCarte.height);
+  //     oContexte.globalAlpha = 1;
+  //   }
+
+  //   bPlaceCardsRow++;
+  // }
+  // oAudioFlipCard.pause();
+  // bPlaceCardsRow = 0;
+  // minuterieJeu++;
+
+  // =============================================================================
+  // NO WAIT INSTANT PLACE CARDS
+  // =============================================================================
+
+  //   while (bPlaceCardsRow <= 6) {
+  //     if (minuterieJeu <= 10) {
+  //       oContexte.globalAlpha = minuterieJeu / 10;
+  //     }
+
+  //     oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y, 150, 150);
+  //     oContexte.globalAlpha = 1;
+
+  //     if (minuterieJeu >= 30) {
+  //       if (minuterieJeu <= 40) {
+  //         oContexte.globalAlpha = minuterieJeu - 30 / 10;
+  //       }
+  //       oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160, 150, 150);
+  //       oContexte.globalAlpha = 1;
+  //     }
+
+  //     if (minuterieJeu >= 60) {
+  //       if (minuterieJeu <= 70) {
+  //         oContexte.globalAlpha = (minuterieJeu - 60) / 10;
+  //       }
+  //       oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 320, 150, 150);
+  //       oContexte.globalAlpha = 1;
+  //     }
+
+  //     if (minuterieJeu >= 90) {
+  //       if (minuterieJeu <= 100) {
+  //         oContexte.globalAlpha = (minuterieJeu - 90) / 10;
+  //       }
+  //       oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 480, 150, 150);
+  //       oContexte.globalAlpha = 1;
+  //     }
+  //     bPlaceCardsRow++;
+  //   }
+  //   bPlaceCardsRow = 0;
+  //   minuterieJeu++;
+
+  // =============================================================================
+  //
+  // =============================================================================
+  // console.log(oCarte.x, oCarte.y);
+}
