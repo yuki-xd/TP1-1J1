@@ -2,9 +2,40 @@
     font-family: "Pacifico";
     src: url("../fonts/Pacifico-Regular.ttf") format("truetype");
 } */
+
+/* html, #monCanvas { */
+  /* background-color: #ca5858; */
+  /* height: 100%; */
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+/* } */
+
 html {
+  /* background-color: #1e982d90; */
   display: flex;
   height: 100%;
   align-items: center;
   justify-content: center;
 }
+
+
+/* #monCanvas{
+  background-color: #161484;
+  max-width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} */
+
+/* #monCanvas2{
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} */
+
+/* div{
+  background-color: #76204e;
+} */

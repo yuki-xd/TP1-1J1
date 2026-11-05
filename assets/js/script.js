@@ -123,6 +123,7 @@ function reinitialiser() {
 
 function boucleJeu() {
   //oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+  // console.log(etatJeu);
 
   if (etatJeu == "intro") {
     afficherIntro();
@@ -135,6 +136,7 @@ function boucleJeu() {
   } else {
     console.error("Erreur: état du jeu inconnu");
   }
+
 }
 
 function clicCanvas(evenement) {
@@ -196,14 +198,14 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
   // oContexte.fillRect(x, y, width, height)
   // debugger
   if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
-    console.log("true");
+    // console.log("true");
     return true;
   } else {
-    console.log("false");
+    // console.log("false");
     return false;
   }
 }
 
-console.log(etatJeu,);
+// console.log(verifierCollisions);
 
 window.addEventListener("load", init);
