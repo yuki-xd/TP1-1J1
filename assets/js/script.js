@@ -62,8 +62,6 @@ let nNombrePaires; // Nombre de paires collectées par le joueur
 //
 // =============================================================================
 
-window.addEventListener("load", init);
-
 function init() {
   reinitialiser();
   setInterval(boucleJeu, 1000 / 60);
@@ -152,7 +150,7 @@ function dessinerImage() {
 function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height) {
   // oContexte.fillStyle = "#fff"
   // oContexte.fillRect(x, y, width, height)
-  debugger
+  // debugger
   if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
     console.log("true");
     return true;
@@ -161,3 +159,5 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
     return false;
   }
 }
+
+window.addEventListener("load", init);
