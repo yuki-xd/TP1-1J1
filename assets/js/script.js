@@ -26,15 +26,18 @@ let listePositionCards2 = [];
 let bPlaceCardsRow = 0;
 let bPlaceCardsColumn = 0;
 
-let oImageBG = new Image();
-// oImageBG.opacity = 0.5;
-oImageBG.src = "assets/images/fond.jpg";
+let oImageBGJeu = new Image();
+// oImageBGJeu.opacity = 0.5;
+oImageBGJeu.src = "./assets/images/fond.jpg";
+
+let oImageBGIntro = new Image();
+oImageBGIntro.src = "./assets/images/intro-bg.jpg";
 
 let oImageBackCard = new Image();
-oImageBackCard.src = "assets/images/PokéTIM-EE Card.webp";
+oImageBackCard.src = "./assets/images/PokéTIM-EE Card.webp";
 
 let oImageBean = new Image();
-oImageBean.src = "assets/images/Bean-EE no background.webp";
+oImageBean.src = "./assets/images/Bean-EE no background.webp";
 
 let oAudioBG = new Audio();
 oAudioBG.src = "./assets/audio/the_mountain-calm-lofi-587574.mp3";
@@ -42,13 +45,13 @@ oAudioBG.loop = true;
 oAudioBG.volume = 0.5;
 
 let oAudioLose = new Audio();
-oAudioLose.src = "assets/audio/lose.mp3";
+oAudioLose.src = "./assets/audio/lose.mp3";
 
 let oAudioWin = new Audio();
-oAudioWin.src = "assets/audio/win.mp3";
+oAudioWin.src = "./assets/audio/win.mp3";
 
 let oAudioFlipCard = new Audio();
-oAudioFlipCard.src = "assets/audio/flipcard.mp3";
+oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
 
 let minuterieJeu; // Temps restant pour le joueur
 let minuteriePlayer;
