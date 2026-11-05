@@ -21,6 +21,7 @@ function afficherIntro() {
   // ===========================================================================
   oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x + 350, oIntroButton1A.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
   oContexte.drawImage(oImageIntroButton1, oIntroButton1.x + 350, oIntroButton1.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
+  oContexte.drawImage(oImageITextFR, 385, 730, 500, 50);
 
   // if (oIntroButton1.width < 610 && !bButton1) {
   //   oIntroButton1.width++;
