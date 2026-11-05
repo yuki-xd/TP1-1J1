@@ -11,23 +11,31 @@ function initJeu() {
   CartePlacement();
 }
 
+function detectCarte(positionXCurseur, positionYCurseur) {
+  let nPositionInList = 0;
+  let nListLength = listePositionCards2.length;
+  while (nPositionInList < nListLength) {
+    if (
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        listePositionCards2[nPositionInList].posX,
+        listePositionCards2[nPositionInList].posY,
+        150,
+        150,
+      )
+    ) {
+      console.log("Carte " + nPositionInList + " cliqué");
+    }
+    nPositionInList++;
+  }
+}
 // =============================================================================
 // AFFICHER JEU ==> KEEP REFRESH
 // =============================================================================
 function afficherJeu() {
   dessinerTemps();
   dessinerScore();
-  detectCarte();
-
-  function detectCarte() {
-    let nPositionInList = 0;
-    let nListLenght = listePositionCards2.lenght;
-    console.log(nPositionInList + " " + nListLenght);
-    while (nPositionInList <= nListLenght) {
-      console.log(nPositionInList);
-      nPositionInList++;
-    }
-  }
 
   // ===========================================================================
   // PLACE CARDS

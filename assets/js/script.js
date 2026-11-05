@@ -106,7 +106,7 @@ function clicCanvas(evenement) {
     oAudioBG.play();
     initJeu();
   } else if (etatJeu == "jeu") {
-    verifierCard(positionXCurseur, positionYCurseur);
+    detectCarte(positionXCurseur, positionYCurseur);
   } else if (etatJeu == "fin") {
     reinitialiser();
     etatJeu = "intro";
@@ -150,9 +150,14 @@ function dessinerImage() {
 }
 
 function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height) {
+  // oContexte.fillStyle = "#fff"
+  // oContexte.fillRect(x, y, width, height)
+  debugger
   if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
+    console.log("true");
     return true;
   } else {
+    console.log("false");
     return false;
   }
 }
