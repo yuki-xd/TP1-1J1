@@ -20,15 +20,15 @@ let oCarte = {
 };
 
 let oIntroButton1 = {
-  x: 350,
-  y: 600,
+  x: 0,
+  y: 0,
   width: 1730,
   height: 310,
 };
 
 let oIntroButton1A = {
-  x: 350,
-  y: 600,
+  x: 0,
+  y: 0,
   width: 1730,
   height: 310,
 };
