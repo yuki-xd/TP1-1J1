@@ -60,19 +60,19 @@ function afficherIntro() {
   // ---------------------------------------------------------------------------
   // Version simple
   // ---------------------------------------------------------------------------
-  // if (oCarte.x < 200 && !bPositionCardIntro1) {
-  //   oCarte.x++;
+  if (oCarte.x < 200 && !bPositionCardIntro1) {
+    oCarte.x += 0.5;
 
-  //   if (oCarte.x == 200) {
-  //     bPositionCardIntro1 = true;
-  //   }
-  // } else if (oCarte.x > 100 && bPositionCardIntro1) {
-  //   oCarte.x--;
+    if (oCarte.x == 200) {
+      bPositionCardIntro1 = true;
+    }
+  } else if (oCarte.x > 100 && bPositionCardIntro1) {
+    oCarte.x -= 0.5;
 
-  //   if (oCarte.x == 100) {
-  //     bPositionCardIntro1 = false;
-  //   }
-  // }
+    if (oCarte.x == 100) {
+      bPositionCardIntro1 = false;
+    }
+  }
   // ===========================================================================
 
   // console.log(oCarte.x, bPositionCardIntro1);
