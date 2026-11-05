@@ -22,15 +22,15 @@ let oCarte = {
 let oIntroButton1 = {
   x: 350,
   y: 600,
-  width: 600,
-  height: 100,
+  width: 1730,
+  height: 310,
 };
 
 let oIntroButton1A = {
   x: 350,
   y: 600,
-  width: 600,
-  height: 100,
+  width: 1730,
+  height: 310,
 };
 
 // =============================================================================
@@ -47,9 +47,9 @@ let listePositionCards2 = [];
 let bPlaceCardsRow = 0;
 let bPlaceCardsColumn = 0;
 
-let nPositionCardIntro1 = 0;
-let nPositionCardIntro1D = 0;
-let nPositionCardIntro1G = 0;
+// let nPositionCardIntro1 = 0;
+// let nPositionCardIntro1D = 0;
+// let nPositionCardIntro1G = 0;
 
 // =============================================================================
 // IMAGES
@@ -203,6 +203,7 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
     return false;
   }
 }
-console.log(etatJeu);
+
+console.log(etatJeu,);
 
 window.addEventListener("load", init);

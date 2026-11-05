@@ -7,6 +7,7 @@
 // }
 
 let bPositionCardIntro1 = false;
+let bButton1 = false;
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
@@ -18,9 +19,22 @@ function afficherIntro() {
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
-  oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
-  oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
+  oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1.width - 1150, oIntroButton1.height - 200);
+  oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width - 1150, oIntroButton1.height - 200);
 
+  // if (oIntroButton1.width < 610 && !bButton1) {
+  //   oIntroButton1.width++;
+  //   oIntroButton1.height++;
+
+  //   if (oIntroButton1 == 600) {
+  //     bButton1 = true;
+  //   }
+  // } else if (oIntroButton1.width > 100 && bButton1) {
+  //   oIntroButton1.width--;
+  //   oIntroButton1.height--;
+  // }
+
+  // console.log(oIntroButton1.width, oIntroButton1.height, bButton1);
   // ===========================================================================
   // CARTE
   // ===========================================================================
@@ -46,22 +60,22 @@ function afficherIntro() {
   // ---------------------------------------------------------------------------
   // Version simple
   // ---------------------------------------------------------------------------
-  if (oCarte.x < 200 && !bPositionCardIntro1) {
-    oCarte.x++;
+  // if (oCarte.x < 200 && !bPositionCardIntro1) {
+  //   oCarte.x++;
 
-    if (oCarte.x == 200) {
-      bPositionCardIntro1 = true;
-    }
-  } else if (oCarte.x > 100 && bPositionCardIntro1) {
-    oCarte.x--;
+  //   if (oCarte.x == 200) {
+  //     bPositionCardIntro1 = true;
+  //   }
+  // } else if (oCarte.x > 100 && bPositionCardIntro1) {
+  //   oCarte.x--;
 
-    if (oCarte.x == 100) {
-      bPositionCardIntro1 = false;
-    }
-  }
+  //   if (oCarte.x == 100) {
+  //     bPositionCardIntro1 = false;
+  //   }
+  // }
   // ===========================================================================
 
-  console.log(oCarte.x, bPositionCardIntro1);
+  // console.log(oCarte.x, bPositionCardIntro1);
 
   // ---------------------------------------------------------------------------
 }
