@@ -8,6 +8,9 @@ const nHauteurJeu = oCanvasHTML.height + 130;
 
 let sTitre = "Trouvez toutes les paires!";
 let etatJeu = "intro"; // intro, jeu, fin
+// =============================================================================
+// OBJECT
+// =============================================================================
 
 let oCarte = {
   x: 175,
@@ -15,6 +18,24 @@ let oCarte = {
   width: 150,
   height: 150,
 };
+
+let oIntroButton1 = {
+  x: 350,
+  y: 600,
+  width: 600,
+  height: 100,
+};
+
+let oIntroButton1A = {
+  x: 350,
+  y: 600,
+  width: 600,
+  height: 100,
+};
+
+// =============================================================================
+//
+// =============================================================================
 
 let listePositionCards2 = [];
 // let oCarte.x = 175;
@@ -25,6 +46,14 @@ let listePositionCards2 = [];
 
 let bPlaceCardsRow = 0;
 let bPlaceCardsColumn = 0;
+
+let nPositionCardIntro1 = 0;
+let nPositionCardIntro1D = 0;
+let nPositionCardIntro1G = 0;
+
+// =============================================================================
+// IMAGES
+// =============================================================================
 
 let oImageBGJeu = new Image();
 // oImageBGJeu.opacity = 0.5;
@@ -39,6 +68,17 @@ oImageBackCard.src = "./assets/images/PokéTIM-EE Card.webp";
 let oImageBean = new Image();
 oImageBean.src = "./assets/images/Bean-EE no background.webp";
 
+let oImageIntroButton1 = new Image();
+// oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.webp/";
+oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.webp";
+
+let oImageIntroButton1A = new Image();
+oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer-Back_Image.webp";
+
+// =============================================================================
+// AUDIO
+// =============================================================================
+
 let oAudioBG = new Audio();
 oAudioBG.src = "./assets/audio/the_mountain-calm-lofi-587574.mp3";
 oAudioBG.loop = true;
@@ -52,6 +92,10 @@ oAudioWin.src = "./assets/audio/win.mp3";
 
 let oAudioFlipCard = new Audio();
 oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
+
+// =============================================================================
+//
+// =============================================================================
 
 let minuterieJeu; // Temps restant pour le joueur
 let minuteriePlayer;
@@ -159,5 +203,6 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
     return false;
   }
 }
+console.log(etatJeu);
 
 window.addEventListener("load", init);
