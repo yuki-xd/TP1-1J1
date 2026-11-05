@@ -78,10 +78,10 @@ oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer-Back_Im
 // -----------------------------------------------------------------------------
 
 let oImageITextFR = new Image();
-oImageITextFR.src = "./assets/images/Text_Cliquez_pour_commencer.webp"
+oImageITextFR.src = "./assets/images/Text_Cliquez_pour_commencer.webp";
 
 let oImageITextEN = new Image();
-oImageITextEN.src = "./assets/images/Text_Click_to_start.webp"
+oImageITextEN.src = "./assets/images/Text_Click_to_start.webp";
 
 // -----------------------------------------------------------------------------
 // CARDS
@@ -131,8 +131,6 @@ oImageTimEEVideo.src = "./assets/images/TIM-EE VID-EE-O no background.webp";
 
 let oImageTimEEArson = new Image();
 oImageTimEEArson.src = "./assets/images/TIM-EEarson.webp";
-
-
 
 // =============================================================================
 // AUDIO
@@ -195,12 +193,11 @@ function boucleJeu() {
   } else {
     console.error("Erreur: état du jeu inconnu");
   }
-
 }
 
 function clicCanvas(evenement) {
-  let positionXCurseur = evenement.clientX;
-  let positionYCurseur = evenement.clientY;
+  let positionXCurseur = evenement.offsetX;
+  let positionYCurseur = evenement.offsetY;
 
   if (etatJeu == "intro") {
     etatJeu = "tuto";

@@ -25,7 +25,7 @@ function detectCarte(positionXCurseur, positionYCurseur) {
         150,
       )
     ) {
-      console.log("Carte " + nPositionInList + " cliqué");
+      console.log("Carte " + (nPositionInList + 1) + " cliqué");
     }
     nPositionInList++;
   }

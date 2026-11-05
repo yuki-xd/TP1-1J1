@@ -1,5 +1,8 @@
 function CartePlacement() {
   // debugger;
+  oCarte.x = 175;
+  oCarte.y = 150;
+
 
   while (bPlaceCardsRow <= 6 && bPlaceCardsColumn <= 4) {
     if (bPlaceCardsRow <= 5) {
@@ -23,4 +26,8 @@ function CartePlacement() {
 
   bPlaceCardsColumn = 0;
   bPlaceCardsRow = 0;
+
+
+  oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
+

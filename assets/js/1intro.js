@@ -6,6 +6,13 @@
 //   oContexte.globalAlpha = 1;
 // }
 
+function titledraw() {
+  oContexte.font = "100px Pacifico";
+  oContexte.fillStyle = "goldenrod";
+  oContexte.textAlign = "center";
+  oContexte.fillText("Match the TIM-EE! ", nLargeurCanvas - 650, nHauteurCanvas / 2);
+}
+
 let bPositionCardIntro1 = false;
 let bButton1 = false;
 
@@ -15,13 +22,16 @@ function afficherIntro() {
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGIntro, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
-
+  // =============================================================================
+  //
+  // =============================================================================
+  titledraw();
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
   oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x + 350, oIntroButton1A.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
   oContexte.drawImage(oImageIntroButton1, oIntroButton1.x + 350, oIntroButton1.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
-  oContexte.drawImage(oImageITextFR, 385, 730, 500, 50);
+  oContexte.drawImage(oImageITextFR, 385, 735, 500, 40);
 
   // if (oIntroButton1.width < 610 && !bButton1) {
   //   oIntroButton1.width++;
@@ -39,9 +49,9 @@ function afficherIntro() {
   // ===========================================================================
   // CARTE
   // ===========================================================================
-  oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 70, oCarte.width - 25, oCarte.height - 25);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 400, oCarte.y - 70, oCarte.width - 25, oCarte.height - 25);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 575, oCarte.y - 70, oCarte.width - 25, oCarte.height - 25);
+  oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 70, oCarte.width - 20, oCarte.height - 20);
+  oContexte.drawImage(oImageBackCard, oCarte.x + 400, oCarte.y - 70, oCarte.width - 20, oCarte.height - 20);
+  oContexte.drawImage(oImageBackCard, oCarte.x + 575, oCarte.y - 70, oCarte.width - 20, oCarte.height - 20);
 
   // ---------------------------------------------------------------------------
   //Version avancé
