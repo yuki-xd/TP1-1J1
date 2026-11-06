@@ -2,12 +2,12 @@ function afficherTuto() {
   // oContexte.fillStyle = "#4A98D0";
   // oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
 
-  // oContexte.font = "60px Pacifico";
+  // oContexte.font = "60px OCR";
   // oContexte.fillStyle = "#E08747";
   // oContexte.textAlign = "center";
   // oContexte.fillText(sTitre, oCanvasHTML.width / 2, oCanvasHTML.height / 2);
 
-  // oContexte.font = "30px Pacifico";
+  // oContexte.font = "30px OCR";
   // oContexte.fillText("Cliquez pour commencer", oCanvasHTML.width / 2, oCanvasHTML.height / 2 + 90);
 
   // =============================================================================

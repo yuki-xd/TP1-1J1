@@ -7,10 +7,10 @@
 // }
 
 function titledraw() {
-  oContexte.font = "100px Pacifico";
+  oContexte.font = "100px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "center";
-  oContexte.fillText("Match the TIM-EE! ", nLargeurCanvas - 650, nHauteurCanvas / 2);
+  oContexte.fillText("Match the TIM-EE!", nLargeurCanvas / 2, nHauteurCanvas / 2);
 }
 
 let bPositionCardIntro1 = false;
@@ -29,9 +29,13 @@ function afficherIntro() {
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
-  oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x + 350, oIntroButton1A.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
-  oContexte.drawImage(oImageIntroButton1, oIntroButton1.x + 350, oIntroButton1.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
-  oContexte.drawImage(oImageITextFR, 385, 735, 500, 40);
+  // oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x + 350, oIntroButton1A.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
+  oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
+  oContexte.font = "35px OCR";
+  oContexte.fillStyle = "#0f3f4a";
+  oContexte.textAlign = "center";
+  oContexte.textBaseline = "top";
+  oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
 
   // if (oIntroButton1.width < 610 && !bButton1) {
   //   oIntroButton1.width++;

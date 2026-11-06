@@ -1,7 +1,7 @@
-/* @font-face {
-    font-family: "Pacifico";
-    src: url("../fonts/Pacifico-Regular.ttf") format("truetype");
-} */
+@font-face {
+    font-family: "OCR";
+    src: url("../fonts/OCRAEXT.TTF") format("truetype");
+}
 
 /* html, #monCanvas { */
   /* background-color: #ca5858; */

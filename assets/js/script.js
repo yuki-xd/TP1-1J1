@@ -20,10 +20,10 @@ let oCarte = {
 };
 
 let oIntroButton1 = {
-  x: 0,
-  y: 0,
-  width: 1730,
-  height: 310,
+  x: 350,
+  y: 700,
+  width: 600,
+  height: 108,
 };
 
 let oIntroButton1A = {
@@ -68,7 +68,7 @@ oImageBGIntro.src = "./assets/images/intro-bg.jpg";
 
 let oImageIntroButton1 = new Image();
 // oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.webp/";
-oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.webp";
+oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
 let oImageIntroButton1A = new Image();
 oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer-Back_Image.webp";
@@ -214,30 +214,29 @@ function clicCanvas(evenement) {
 }
 
 function verifierCard(positionXCurseur, positionYCurseur) {
-  let bCollision = verifierCollisions(positionXCurseur, positionYCurseur, oCarte.x, oCarte.y, oCarte.width, oCarte.height);
+  let bCollision = verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height);
   if (bCollision === true) {
-    dessinerImage();
+    // dessinerImage();
     nNombrePaires++;
-
     oAudioFlipCard.play();
   }
 }
 
 function dessinerTemps() {
-  oContexte.font = "25px Pacifico";
+  oContexte.font = "25px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "left";
   oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 25, 50);
 }
 
-function dessinerScore() {
-  oContexte.font = "25px Pacifico";
+function dessinerPaires() {
+  oContexte.font = "25px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "right";
-  oContexte.fillText("Score: " + nNombrePaires, nLargeurCanvas - 25, 50);
+  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 25, 50);
 }
 function dessinerTitre() {
-  oContexte.font = "50px Pacifico";
+  oContexte.font = "50px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "center";
   oContexte.fillText("Match the TIM-EE! ", nLargeurCanvas - 650, 70);

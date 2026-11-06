@@ -35,7 +35,7 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 // =============================================================================
 function afficherJeu() {
   dessinerTemps();
-  dessinerScore();
+  dessinerPaires();
 
   // ===========================================================================
   // PLACE CARDS
