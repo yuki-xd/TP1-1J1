@@ -15,6 +15,19 @@ function titledraw() {
   oContexte.fillText("TIM-EE!", nLargeurCanvas / 2, nHauteurCanvas / 2 + 50);
 }
 
+function mouseOver(event) {
+  let positionXCurseur = event.offsetX;
+  let positionYCurseur = event.offsetY;
+  if (
+    etatJeu == "intro" &&
+    verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
+  ) {
+    oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
+  } 
+}
+
+
+
 let bPositionCardIntro1 = false;
 let bButton1 = false;
 
@@ -31,7 +44,6 @@ function afficherIntro() {
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
-  // oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x + 350, oIntroButton1A.y + 700, oIntroButton1.width - 1150, oIntroButton1.height - 200);
   oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
   oContexte.font = "bold 35px pixel";
   oContexte.fillStyle = "#0f3f4a";

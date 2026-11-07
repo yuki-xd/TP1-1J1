@@ -28,10 +28,10 @@ let oIntroButton1 = {
 };
 
 let oIntroButton1A = {
-  x: 0,
-  y: 0,
-  width: 1730,
-  height: 310,
+  x: 350,
+  y: 700,
+  width: 600,
+  height: 108,
 };
 
 // =============================================================================
@@ -72,17 +72,17 @@ let oImageIntroButton1 = new Image();
 oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
 let oImageIntroButton1A = new Image();
-oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer-Back_Image.webp";
+oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer_hover.svg";
 
 // -----------------------------------------------------------------------------
 // TEXTE
 // -----------------------------------------------------------------------------
 
-let oImageITextFR = new Image();
-oImageITextFR.src = "./assets/images/Text_Cliquez_pour_commencer.webp";
+// let oImageITextFR = new Image();
+// oImageITextFR.src = "./assets/images/Text_Cliquez_pour_commencer.webp";
 
-let oImageITextEN = new Image();
-oImageITextEN.src = "./assets/images/Text_Click_to_start.webp";
+// let oImageITextEN = new Image();
+// oImageITextEN.src = "./assets/images/Text_Click_to_start.webp";
 
 // -----------------------------------------------------------------------------
 // CARDS
@@ -168,7 +168,19 @@ function init() {
   reinitialiser();
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
+  oCanvasHTML.addEventListener("mousemove", mouseOver);
 }
+
+// function mouseOver(event) {
+//   let positionXCurseur = event.offsetX;
+//   let positionYCurseur = event.offsetY;
+//   if (
+//     etatJeu == "intro" &&
+//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
+//   ) {
+//     oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
+//   }
+// }
 
 function reinitialiser() {
   minuterieJeu = 0;
