@@ -2,6 +2,15 @@
     font-family: "OCR";
     src: url("../fonts/OCRAEXT.TTF") format("truetype");
 }
+@font-face{
+      font-family: "chain";
+    src: url("../fonts/ChainzG98-B0an.ttf") format("truetype");
+}
+
+@font-face{
+      font-family: "pixel";
+    src: url("../fonts/ROBOTIKAPIXELGREEK-NAWJR.OTF") format("truetype");
+}
 
 /* html, #monCanvas { */
   /* background-color: #ca5858; */

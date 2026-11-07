@@ -8,6 +8,7 @@ const nHauteurJeu = oCanvasHTML.height + 130;
 
 let sTitre = "Trouvez toutes les paires!";
 let etatJeu = "intro"; // intro, jeu, fin
+
 // =============================================================================
 // OBJECT
 // =============================================================================
@@ -200,7 +201,14 @@ function clicCanvas(evenement) {
   let positionYCurseur = evenement.offsetY;
 
   if (etatJeu == "intro") {
-    etatJeu = "tuto";
+    // verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
+
+    if (
+      etatJeu == "intro" &&
+      verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
+    ) {
+      etatJeu = "tuto";
+    }
   } else if (etatJeu == "tuto") {
     etatJeu = "jeu";
     oAudioBG.play();
@@ -226,20 +234,23 @@ function dessinerTemps() {
   oContexte.font = "25px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "left";
-  oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 25, 50);
+  oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 100, 50);
 }
 
 function dessinerPaires() {
   oContexte.font = "25px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "right";
-  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 25, 50);
+  // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+
+  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 100, 50);
 }
 function dessinerTitre() {
-  oContexte.font = "50px OCR";
+  oContexte.font = "bold 50px pixel";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "center";
-  oContexte.fillText("Match the TIM-EE! ", nLargeurCanvas - 650, 70);
+  oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
+  oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
 }
 // function dessinerImageBack() {
 //   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
@@ -252,11 +263,12 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
   // oContexte.fillStyle = "#fff"
   // oContexte.fillRect(x, y, width, height)
   // debugger
+
   if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
-    // console.log("true");
+    console.log("true");
     return true;
   } else {
-    // console.log("false");
+    console.log("false");
     return false;
   }
 }
