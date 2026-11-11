@@ -15,18 +15,21 @@ function titledraw() {
   oContexte.fillText("TIM-EE!", nLargeurCanvas / 2, nHauteurCanvas / 2 + 50);
 }
 
-function mouseOver(event) {
-  let positionXCurseur = event.offsetX;
-  let positionYCurseur = event.offsetY;
+function mouseMove(evenement) {
+  let positionXCurseur = evenement.offsetX;
+  let positionYCurseur = evenement.offsetY;
   if (
     etatJeu == "intro" &&
     verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
   ) {
-    oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
-  } 
+    bIntroButtonOver = true;
+  } else if (
+    etatJeu == "intro" &&
+    verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == false
+  ) {
+    bIntroButtonOver = false;
+  }
 }
-
-
 
 let bPositionCardIntro1 = false;
 let bButton1 = false;
@@ -44,12 +47,21 @@ function afficherIntro() {
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
-  oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
-  oContexte.font = "bold 35px pixel";
-  oContexte.fillStyle = "#0f3f4a";
-  oContexte.textAlign = "center";
-  oContexte.textBaseline = "top";
-  oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
+  if (bIntroButtonOver == true) {
+    oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
+    oContexte.font = "bold 40px pixel";
+    oContexte.fillStyle = "#9f37dc";
+    oContexte.textAlign = "center";
+    oContexte.textBaseline = "top";
+    oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
+  } else {
+    oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
+    oContexte.font = "bold 35px pixel";
+    oContexte.fillStyle = "#0f3f4a";
+    oContexte.textAlign = "center";
+    oContexte.textBaseline = "top";
+    oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
+  }
 
   // ===========================================================================
   // CARTE

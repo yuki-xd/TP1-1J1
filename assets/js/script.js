@@ -7,7 +7,7 @@ const nLargeurJeu = oCanvasHTML.width + 50;
 const nHauteurJeu = oCanvasHTML.height + 130;
 
 let sTitre = "Trouvez toutes les paires!";
-let etatJeu = "intro"; // intro, jeu, fin
+let etatJeu = "intro"; // intro, tuto, jeu, fin
 
 // =============================================================================
 // OBJECT
@@ -51,6 +51,7 @@ let bPlaceCardsColumn = 0;
 // let nPositionCardIntro1 = 0;
 // let nPositionCardIntro1D = 0;
 // let nPositionCardIntro1G = 0;
+let bIntroButtonOver = false;
 
 // =============================================================================
 // IMAGES
@@ -168,7 +169,8 @@ function init() {
   reinitialiser();
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
-  oCanvasHTML.addEventListener("mousemove", mouseOver);
+  oCanvasHTML.addEventListener("mousemove", mouseMove);
+  oCanvasHTML.addEventListener("mouseover", mouseOver);
 }
 
 // function mouseOver(event) {
