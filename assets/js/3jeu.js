@@ -7,7 +7,6 @@ function initJeu() {
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGJeu, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
-  dessinerTitre();
   CartePlacement();
 }
 
@@ -35,6 +34,17 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 // AFFICHER JEU ==> KEEP REFRESH
 // =============================================================================
 function afficherJeu() {
+  oContexte.clearRect(0, 0, oCanvasHTML.width, 125);
+
+    oContexte.fillStyle = "#356689";
+  oContexte.fillRect(0, 0, oCanvasHTML.width, 125);
+  oContexte.globalAlpha = 0.1;
+  oContexte.drawImage(oImageBGJeuScore, 0, 0, nLargeurCanvas, 125);
+  oContexte.globalAlpha = 1;
+
+  CarteRandom();
+  
+  dessinerTitre();
   dessinerTemps();
   dessinerPaires();
 

@@ -59,7 +59,12 @@ let bIntroButtonOver = false;
 
 let oImageBGJeu = new Image();
 // oImageBGJeu.opacity = 0.5;
-oImageBGJeu.src = "./assets/images/fond.jpg";
+oImageBGJeu.src = "./assets/images/Background_Jeu.jpg";
+
+// oImageBGJeu.src = "./assets/images/fond.jpg";
+
+let oImageBGJeuScore = new Image();
+oImageBGJeuScore.src = "./assets/images/Background_JEU_SCORE.jpg";
 
 let oImageBGIntro = new Image();
 oImageBGIntro.src = "./assets/images/intro-bg.jpg";
@@ -170,7 +175,7 @@ function init() {
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
   oCanvasHTML.addEventListener("mousemove", mouseMove);
-  oCanvasHTML.addEventListener("mouseover", mouseOver);
+  // oCanvasHTML.addEventListener("mouseover", mouseOver);
 }
 
 // function mouseOver(event) {
@@ -279,10 +284,10 @@ function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, hei
   // debugger
 
   if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
-    console.log("true");
+    // console.log("true");
     return true;
   } else {
-    console.log("false");
+    // console.log("false");
     return false;
   }
 }

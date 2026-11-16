@@ -3,7 +3,6 @@ function CartePlacement() {
   oCarte.x = 175;
   oCarte.y = 150;
 
-
   while (bPlaceCardsRow <= 6 && bPlaceCardsColumn <= 4) {
     if (bPlaceCardsRow <= 5) {
       oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
@@ -27,7 +26,15 @@ function CartePlacement() {
   bPlaceCardsColumn = 0;
   bPlaceCardsRow = 0;
 
-
   oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
+let carteRandom;
 
+function CarteRandom() {
+  carteRandom = Math.floor(Math.random() * listePositionCards2.length);
+
+  return listePositionCards2[carteRandom];
+  // listePositionCards2.splice(carteRandom, 1);
+  
+}
+console.log(carteRandom, CarteRandom);
