@@ -69,6 +69,9 @@ oImageBGJeuScore.src = "./assets/images/Background_JEU_SCORE.jpg";
 let oImageBGIntro = new Image();
 oImageBGIntro.src = "./assets/images/intro-bg.jpg";
 
+let oImageLogo = new Image();
+oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo2.svg";
+
 // -----------------------------------------------------------------------------
 // BUTTON
 // -----------------------------------------------------------------------------
