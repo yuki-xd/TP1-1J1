@@ -34,6 +34,33 @@ let oIntroButton1A = {
   height: 108,
 };
 
+let oIntroLogo = {
+  x: nLargeurCanvas / 4,
+  y: nHauteurCanvas / 6,
+  width: 663,
+  height: 500,
+};
+
+let oIntroLogo1 = {
+  x: nLargeurCanvas / 4,
+  y: nHauteurCanvas / 6,
+  width: 663,
+  height: 500,
+};
+
+let oIntroLogoFace1 = {
+  x: 800,
+  y: 200,
+  width: 228,
+  height: 150,
+};
+
+let oIntroLogoFace2 = {
+  x: nLargeurCanvas / 4,
+  y: nHauteurCanvas / 6,
+  width: 364,
+  height: 239,
+};
 // =============================================================================
 //
 // =============================================================================
@@ -52,6 +79,7 @@ let bPlaceCardsColumn = 0;
 // let nPositionCardIntro1D = 0;
 // let nPositionCardIntro1G = 0;
 let bIntroButtonOver = false;
+// let bTimeeOver = false;
 
 // =============================================================================
 // IMAGES
@@ -70,7 +98,16 @@ let oImageBGIntro = new Image();
 oImageBGIntro.src = "./assets/images/intro-bg.jpg";
 
 let oImageLogo = new Image();
-oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo2.svg";
+oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo.svg";
+
+let oImageLogo1 = new Image();
+oImageLogo1.src = "./assets/images/Match_the_TIM-EE!_logo1.svg";
+
+let oImageLogoFace1 = new Image();
+oImageLogoFace1.src = "./assets/images/Match_the_TIM-EE!_logo_Face1.svg";
+
+let oImageLogoFace2 = new Image();
+oImageLogoFace2.src = "./assets/images/Match_the_TIM-EE!_logo_Face2.svg";
 
 // -----------------------------------------------------------------------------
 // BUTTON
@@ -178,6 +215,8 @@ function init() {
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
   oCanvasHTML.addEventListener("mousemove", mouseMove);
+  oCanvasHTML.addEventListener("mousemove", mouseMoveTimee);
+
   // oCanvasHTML.addEventListener("mouseover", mouseOver);
 }
 

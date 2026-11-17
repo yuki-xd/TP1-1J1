@@ -6,16 +6,11 @@
 //   oContexte.globalAlpha = 1;
 // }
 
-function titledraw() {
-  // oContexte.drawImage(oImageLogo, nLargeurCanvas / 2, nHauteurCanvas / 5, 500, 500);
-  oContexte.drawImage(oImageLogo, nLargeurCanvas / 4, nHauteurCanvas / 6, 663, 500);
+let bPositionCardIntro1 = false;
+let bButton1 = false;
 
-  // oContexte.font = "bold 100px chain";
-  // oContexte.fillStyle = "#e07ed1";
-  oContexte.textAlign = "center";
-  // oContexte.fillText("Match", nLargeurCanvas / 2, nHauteurCanvas / 2 - 150);
-  // oContexte.fillText("the", nLargeurCanvas / 2, nHauteurCanvas / 2 - 50);
-  // oContexte.fillText("TIM-EE!", nLargeurCanvas / 2, nHauteurCanvas / 2 + 50);
+function titledraw() {
+  oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
 }
 
 function mouseMove(evenement) {
@@ -34,8 +29,21 @@ function mouseMove(evenement) {
   }
 }
 
-let bPositionCardIntro1 = false;
-let bButton1 = false;
+// function mouseMoveTimee(evenement) {
+//   let positionXCurseur = evenement.offsetX;
+//   let positionYCurseur = evenement.offsetY;
+//   if (
+//     etatJeu == "intro" &&
+//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == true
+//   ) {
+//     bIntroButtonOver = true;
+//   } else if (
+//     etatJeu == "intro" &&
+//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroBuoIntroLogotton1.width, oIntroLogo.height) == false
+//   ) {
+//     bIntroButtonOver = false;
+//   }
+// }
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
@@ -72,7 +80,20 @@ function afficherIntro() {
   oContexte.drawImage(oImageBackCard, oCarte.x + 400, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
   oContexte.drawImage(oImageBackCard, oCarte.x + 575, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
 
+  // =============================================================================
+  // TIM-EE OVER
+  // =============================================================================
+  // if (bTimeeOver == true) {
+  //   oContexte.drawImage(oImageLogo1, oImageLogo1.x, oImageLogo1.y, oImageLogo1.width, oImageLogo1.height);
+  // } else {
+  //   oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  // }
+
+  // console.log(bTimeeOver);
+
   titledraw();
+
+  oContexte.drawImage(oImageLogoFace1, oIntroLogoFace1.x, oIntroLogoFace1.y, oIntroLogoFace1.width, oIntroLogoFace1.height);
   // ---------------------------------------------------------------------------
   //Version avancé
   // ---------------------------------------------------------------------------
