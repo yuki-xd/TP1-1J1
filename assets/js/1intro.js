@@ -8,6 +8,8 @@
 
 let bPositionCardIntro1 = false;
 let bButton1 = false;
+let bIntroButtonOver = false;
+let bTimeeOver = false;
 
 function titledraw() {
   oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
@@ -26,6 +28,18 @@ function mouseMove(evenement) {
     verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == false
   ) {
     bIntroButtonOver = false;
+  }
+
+  if (
+    etatJeu == "intro" &&
+    verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == true
+  ) {
+    bTimeeOver = true;
+  } else if (
+    etatJeu == "intro" &&
+    verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == false
+  ) {
+    bTimeeOver = false;
   }
 }
 
@@ -78,22 +92,22 @@ function afficherIntro() {
   // ===========================================================================
   oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
   oContexte.drawImage(oImageBackCard, oCarte.x + 400, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 575, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
+  // oContexte.drawImage(oImageBackCard, oCarte.x + 575, oCarte.y - 70, oCarte.width - 30, oCarte.height - 30);
 
   // =============================================================================
   // TIM-EE OVER
   // =============================================================================
-  // if (bTimeeOver == true) {
-  //   oContexte.drawImage(oImageLogo1, oImageLogo1.x, oImageLogo1.y, oImageLogo1.width, oImageLogo1.height);
-  // } else {
-  //   oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  // }
+  if (bTimeeOver == true) {
+    oContexte.drawImage(oImageLogo2, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else {
+    oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  }
 
   // console.log(bTimeeOver);
 
-  titledraw();
+  // titledraw();
 
-  oContexte.drawImage(oImageLogoFace1, oIntroLogoFace1.x, oIntroLogoFace1.y, oIntroLogoFace1.width, oIntroLogoFace1.height);
+  // oContexte.drawImage(oImageLogoFace1, oIntroLogoFace1.x, oIntroLogoFace1.y, oIntroLogoFace1.width, oIntroLogoFace1.height);
   // ---------------------------------------------------------------------------
   //Version avancé
   // ---------------------------------------------------------------------------

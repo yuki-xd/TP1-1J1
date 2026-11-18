@@ -35,32 +35,32 @@ let oIntroButton1A = {
 };
 
 let oIntroLogo = {
-  x: nLargeurCanvas / 4,
-  y: nHauteurCanvas / 6,
-  width: 663,
-  height: 500,
+  x: 275,
+  y: 52,
+  width: 750,
+  height: 565,
 };
 
-let oIntroLogo1 = {
-  x: nLargeurCanvas / 4,
-  y: nHauteurCanvas / 6,
-  width: 663,
-  height: 500,
+let oIntroLogo2 = {
+  x: 275,
+  y: 52,
+  width: 750,
+  height: 565,
 };
 
-let oIntroLogoFace1 = {
-  x: 800,
-  y: 200,
-  width: 228,
-  height: 150,
-};
+// let oIntroLogoFace1 = {
+//   x: 800,
+//   y: 240,
+//   width: 130,
+//   height: 85,
+// };
 
-let oIntroLogoFace2 = {
-  x: nLargeurCanvas / 4,
-  y: nHauteurCanvas / 6,
-  width: 364,
-  height: 239,
-};
+// let oIntroLogoFace2 = {
+//   x: nLargeurCanvas / 4,
+//   y: nHauteurCanvas / 6,
+//   width: 364,
+//   height: 239,
+// };
 // =============================================================================
 //
 // =============================================================================
@@ -78,8 +78,6 @@ let bPlaceCardsColumn = 0;
 // let nPositionCardIntro1 = 0;
 // let nPositionCardIntro1D = 0;
 // let nPositionCardIntro1G = 0;
-let bIntroButtonOver = false;
-// let bTimeeOver = false;
 
 // =============================================================================
 // IMAGES
@@ -98,23 +96,22 @@ let oImageBGIntro = new Image();
 oImageBGIntro.src = "./assets/images/intro-bg.jpg";
 
 let oImageLogo = new Image();
-oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo.svg";
+oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo.webp";
 
-let oImageLogo1 = new Image();
-oImageLogo1.src = "./assets/images/Match_the_TIM-EE!_logo1.svg";
+let oImageLogo2 = new Image();
+oImageLogo2.src = "./assets/images/Match_the_TIM-EE!_logo2.webp";
 
-let oImageLogoFace1 = new Image();
-oImageLogoFace1.src = "./assets/images/Match_the_TIM-EE!_logo_Face1.svg";
+// let oImageLogoFace = new Image();
+// oImageLogoFace.src = "./assets/images/Match_the_TIM-EE!_logo.webp";
 
-let oImageLogoFace2 = new Image();
-oImageLogoFace2.src = "./assets/images/Match_the_TIM-EE!_logo_Face2.svg";
+// let oImageLogoFace2 = new Image();
+// oImageLogoFace2.src = "./assets/images/Match_the_TIM-EE!_logo2.webp";
 
 // -----------------------------------------------------------------------------
 // BUTTON
 // -----------------------------------------------------------------------------
 
 let oImageIntroButton1 = new Image();
-// oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.webp/";
 oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
 let oImageIntroButton1A = new Image();
