@@ -78,17 +78,14 @@ function afficherIntro() {
     oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
     oContexte.font = "bold 40px pixel";
     oContexte.fillStyle = "#9f37dc";
-    oContexte.textAlign = "center";
-    oContexte.textBaseline = "top";
-    oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
   } else {
     oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
     oContexte.font = "bold 35px pixel";
     oContexte.fillStyle = "#0f3f4a";
-    oContexte.textAlign = "center";
-    oContexte.textBaseline = "top";
-    oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
   }
+  oContexte.textAlign = "center";
+  oContexte.textBaseline = "top";
+  oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
 
   // ===========================================================================
   // CARTE

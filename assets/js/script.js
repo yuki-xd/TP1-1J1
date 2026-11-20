@@ -149,8 +149,15 @@ let oImageIntroButton1 = new Image();
 oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
 let oImageIntroButton1A = new Image();
-oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer_hover.svg";
+oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer_over.svg";
 
+
+let oImageButtonCredit = {
+  image: new Image(),
+  src: "./assets/images/Button-Crédit.svg",
+  srcHover: "./assets/images/Button-Crédit_hover.svg",
+};
+oBouttonCredit.image.src = oBouttonCredit.src
 // -----------------------------------------------------------------------------
 // TEXTE
 // -----------------------------------------------------------------------------
