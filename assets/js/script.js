@@ -36,14 +36,21 @@ let oIntroButton1A = {
 
 let oIntroLogo = {
   x: 275,
-  y: 52,
+  y: 80,
   width: 750,
   height: 565,
 };
 
-let oIntroLogo2 = {
+let oIntroLogoEarL = {
   x: 275,
-  y: 52,
+  y: 70,
+  width: 750,
+  height: 565,
+};
+
+let oIntroLogoEarR = {
+  x: 275,
+  y: 70,
   width: 750,
   height: 565,
 };
@@ -79,6 +86,7 @@ let bPlaceCardsColumn = 0;
 // let nPositionCardIntro1D = 0;
 // let nPositionCardIntro1G = 0;
 
+let nRandomText = 0;
 // =============================================================================
 // IMAGES
 // =============================================================================
@@ -101,11 +109,35 @@ oImageLogo.src = "./assets/images/Match_the_TIM-EE!_logo.webp";
 let oImageLogo2 = new Image();
 oImageLogo2.src = "./assets/images/Match_the_TIM-EE!_logo2.webp";
 
+let oImageLogoEarL = new Image();
+oImageLogoEarL.src = "./assets/images/Match_the_TIM-EE!_logo_EAR_L.webp";
+
+let oImageLogoEarR = new Image();
+oImageLogoEarR.src = "./assets/images/Match_the_TIM-EE!_logo_EAR_R.webp";
+
 // let oImageLogoFace = new Image();
 // oImageLogoFace.src = "./assets/images/Match_the_TIM-EE!_logo.webp";
 
 // let oImageLogoFace2 = new Image();
 // oImageLogoFace2.src = "./assets/images/Match_the_TIM-EE!_logo2.webp";
+
+// -----------------------------------------------------------------------------
+// FUNNY TEXTS INTRO
+// -----------------------------------------------------------------------------
+let oImageBinary = new Image();
+oImageBinary.src = "./assets/images/Intro_Texte_Binary.webp";
+let oImageGambling = new Image();
+oImageGambling.src = "./assets/images/Intro_Texte_gambling.webp";
+let oImageHey = new Image();
+oImageHey.src = "./assets/images/Intro_Texte_Hey!.webp";
+let oImageMention = new Image();
+oImageMention.src = "./assets/images/Intro_Texte_Mention.webp";
+let oImageSOGEESPY = new Image();
+oImageSOGEESPY.src = "./assets/images/Intro_Texte_SOGEE-SPY.webp";
+let oImageUmmm = new Image();
+oImageUmmm.src = "./assets/images/Intro_Texte_Ummmmmmm.webp";
+let oImageVtuber = new Image();
+oImageVtuber.src = "./assets/images/Intro_Texte_Vtuberr.webp";
 
 // -----------------------------------------------------------------------------
 // BUTTON
@@ -212,7 +244,7 @@ function init() {
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
   oCanvasHTML.addEventListener("mousemove", mouseMove);
-  oCanvasHTML.addEventListener("mousemove", mouseMoveTimee);
+  // oCanvasHTML.addEventListener("mousemove", mouseMoveTimee);
 
   // oCanvasHTML.addEventListener("mouseover", mouseOver);
 }
@@ -243,6 +275,7 @@ function boucleJeu() {
 
   if (etatJeu == "intro") {
     afficherIntro();
+    randomText();
   } else if (etatJeu == "tuto") {
     afficherTuto();
   } else if (etatJeu == "jeu") {
@@ -260,7 +293,6 @@ function clicCanvas(evenement) {
 
   if (etatJeu == "intro") {
     // verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
-
     if (
       etatJeu == "intro" &&
       verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
