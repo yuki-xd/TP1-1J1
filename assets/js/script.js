@@ -86,7 +86,7 @@ let bPlaceCardsColumn = 0;
 // let nPositionCardIntro1D = 0;
 // let nPositionCardIntro1G = 0;
 
-let nRandomText = 0;
+let nRandomText = Math.floor(Math.random() * 8 + 1);
 // =============================================================================
 // IMAGES
 // =============================================================================
@@ -126,6 +126,8 @@ oImageLogoEarR.src = "./assets/images/Match_the_TIM-EE!_logo_EAR_R.webp";
 // -----------------------------------------------------------------------------
 let oImageBinary = new Image();
 oImageBinary.src = "./assets/images/Intro_Texte_Binary.webp";
+let oImageBinary2 = new Image();
+oImageBinary2.src = "./assets/images/Intro_Texte_Binary2.webp";
 let oImageGambling = new Image();
 oImageGambling.src = "./assets/images/Intro_Texte_gambling.webp";
 let oImageHey = new Image();
@@ -275,7 +277,8 @@ function boucleJeu() {
 
   if (etatJeu == "intro") {
     afficherIntro();
-    randomText();
+    // randomText();
+    // DrawTextFunny();
   } else if (etatJeu == "tuto") {
     afficherTuto();
   } else if (etatJeu == "jeu") {

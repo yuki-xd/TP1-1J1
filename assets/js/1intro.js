@@ -109,6 +109,7 @@ function afficherIntro() {
   // =============================================================================
   // TIM-EE OVER
   // =============================================================================
+  DrawTextFunny();
 
   oContexte.drawImage(oImageLogoEarL, oIntroLogoEarL.x, oIntroLogoEarL.y, oIntroLogoEarL.width, oIntroLogoEarL.height);
   oContexte.drawImage(oImageLogoEarR, oIntroLogoEarR.x, oIntroLogoEarR.y, oIntroLogoEarR.width, oIntroLogoEarR.height);
@@ -160,9 +161,9 @@ function afficherIntro() {
       bPositionEarR = false;
     }
   }
+
   // ---------------------------------------------------------------------------
 
-  oContexte.drawImage(oImageBinary, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
   // ---------------------------------------------------------------------------
   // console.log(oIntroLogoEarL.y, oIntroLogoEarR.y);
   // console.log(bTimeeOver);
@@ -207,14 +208,34 @@ function afficherIntro() {
 
   // ---------------------------------------------------------------------------
 }
-let bRandomText = false;
-function randomText() {
-  if (nRandomText == 0 && !bRandomText) {
-    // nRandomText = Math.floor(Math.random() * 10);
-    let nRandomText = Math.floor(Math.random() * 10 + 1);
-    console.log(nRandomText);
-    if (nRandomText <= 7) {
-      bRandomText = true;
-    }
+// let bRandomText = false;
+// function randomText() {
+//   if (nRandomText == 0 && !bRandomText) {
+//     // nRandomText = Math.floor(Math.random() * 10);
+//     let nRandomText = Math.floor(Math.random() * 10 + 1);
+//     console.log(nRandomText);
+//     if (nRandomText <= 8) {
+//       bRandomText = true;
+//     }
+//   }
+// }
+
+function DrawTextFunny() {
+  if (nRandomText == 1) {
+    oContexte.drawImage(oImageBinary, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 2) {
+    oContexte.drawImage(oImageBinary2, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 3) {
+    oContexte.drawImage(oImageGambling, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 4) {
+    oContexte.drawImage(oImageHey, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 5) {
+    oContexte.drawImage(oImageMention, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 6) {
+    oContexte.drawImage(oImageSOGEESPY, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 7) {
+    oContexte.drawImage(oImageUmmm, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  } else if (nRandomText == 8) {
+    oContexte.drawImage(oImageVtuber, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
   }
 }
