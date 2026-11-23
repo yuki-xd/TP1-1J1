@@ -20,19 +20,19 @@ let oCarte = {
   height: 150,
 };
 
-let oIntroButton1 = {
-  x: 350,
-  y: 700,
-  width: 600,
-  height: 108,
-};
+// let oIntroButton1 = {
+//   x: 350,
+//   y: 700,
+//   width: 600,
+//   height: 108,
+// };
 
-let oIntroButton1A = {
-  x: 350,
-  y: 700,
-  width: 600,
-  height: 108,
-};
+// let oIntroButton1A = {
+//   x: 350,
+//   y: 700,
+//   width: 600,
+//   height: 108,
+// };
 
 let oIntroLogo = {
   x: 275,
@@ -148,16 +148,30 @@ oImageVtuber.src = "./assets/images/Intro_Texte_Vtuberr.webp";
 let oImageIntroButton1 = new Image();
 oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
-let oImageIntroButton1A = new Image();
-oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer_over.svg";
+// let oImageIntroButton1A = new Image();
+// oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer1_hover.svg";
 
+let oImageButtonIntro = {
+  image: new Image(),
+  src: "./assets/images/Button-Cliquez_pour_commencer1.svg",
+  srcHover: "./assets/images/Button-Cliquez_pour_commencer1_hover.svg",
+  x: 350,
+  y: 700,
+  width: 474,
+  height: 108,
+};
+// oImageButtonIntro.image.src = oImageButtonIntro.src;
 
 let oImageButtonCredit = {
   image: new Image(),
   src: "./assets/images/Button-Crédit.svg",
   srcHover: "./assets/images/Button-Crédit_hover.svg",
+  x: 840,
+  y: 700,
+  width: 108,
+  height: 108,
 };
-oBouttonCredit.image.src = oBouttonCredit.src
+// oImageButtonCredit.image.src = oImageButtonCredit.src;
 // -----------------------------------------------------------------------------
 // TEXTE
 // -----------------------------------------------------------------------------
