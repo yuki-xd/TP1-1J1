@@ -10,6 +10,7 @@ let bPositionCardIntro1 = false;
 let bButton1 = false;
 let bIntroButtonOver = false;
 let bCreditButtonOver = false;
+let bCreditXButtonOver = false;
 
 let bTimeeOver = false;
 let bPositionLogo = false;
@@ -74,6 +75,34 @@ function mouseMove(evenement) {
   ) {
     bCreditButtonOver = false;
   }
+
+  // -----------------------------------------------------------------------------
+
+  if (
+    etatJeu == "credit" &&
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oImageButtonAfficherCredit.x,
+      oImageButtonAfficherCredit.y,
+      oImageButtonAfficherCredit.width,
+      oImageButtonAfficherCredit.height,
+    ) == true
+  ) {
+    bCreditXButtonOver = true;
+  } else if (
+    etatJeu == "credit" &&
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oImageButtonAfficherCredit.x,
+      oImageButtonAfficherCredit.y,
+      oImageButtonAfficherCredit.width,
+      oImageButtonAfficherCredit.height,
+    ) == false
+  ) {
+    bCreditXButtonOver = false;
+  }
   // ---------------------------------------------------------------------------
 
   if (
@@ -88,22 +117,6 @@ function mouseMove(evenement) {
     bTimeeOver = false;
   }
 }
-
-// function mouseMoveTimee(evenement) {
-//   let positionXCurseur = evenement.offsetX;
-//   let positionYCurseur = evenement.offsetY;
-//   if (
-//     etatJeu == "intro" &&
-//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == true
-//   ) {
-//     bIntroButtonOver = true;
-//   } else if (
-//     etatJeu == "intro" &&
-//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroBuoIntroLogotton1.width, oIntroLogo.height) == false
-//   ) {
-//     bIntroButtonOver = false;
-//   }
-// }
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
@@ -139,9 +152,9 @@ function afficherIntro() {
     // oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
   }
   oContexte.drawImage(oImageButtonIntro.image, oImageButtonIntro.x, oImageButtonIntro.y, oImageButtonIntro.width, oImageButtonIntro.height);
+  oContexte.fillText("Cliquez pour commencer", oImageButtonIntro.x + oImageButtonIntro.width / 2, oImageButtonIntro.y + 35);
   oContexte.textAlign = "center";
   oContexte.textBaseline = "top";
-  oContexte.fillText("Cliquez pour commencer", oIntroButton1.x + oIntroButton1.width / 2, oIntroButton1.y + 35);
 
   // ===========================================================================
   // CARTE
@@ -291,4 +304,27 @@ function DrawTextFunny() {
   } else if (nRandomText == 8) {
     oContexte.drawImage(oImageVtuber, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
   }
+}
+
+function afficherCredit() {
+  // oContexte.drawImage(
+  //   oImageButtonAfficherCredit.image,
+  //   oImageButtonAfficherCredit.x,
+  //   oImageButtonAfficherCredit.y,
+  //   oImageButtonAfficherCredit.height,
+  // );
+  oContexte.drawImage(oImageCredit, oCredit.x, oCredit.y, oCredit.width, oCredit.height);
+
+  if (bCreditXButtonOver == true) {
+    oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
+  } else {
+    oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.src;
+  }
+  oContexte.drawImage(
+    oImageButtonAfficherCredit.image,
+    oImageButtonAfficherCredit.x,
+    oImageButtonAfficherCredit.y,
+    oImageButtonAfficherCredit.width,
+    oImageButtonAfficherCredit.height,
+  );
 }

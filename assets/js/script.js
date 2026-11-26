@@ -55,6 +55,13 @@ let oIntroLogoEarR = {
   height: 565,
 };
 
+let oCredit = {
+  x: 225,
+  y: 75,
+  width: 850,
+  height: 750,
+};
+
 // let oIntroLogoFace1 = {
 //   x: 800,
 //   y: 240,
@@ -160,7 +167,7 @@ let oImageButtonIntro = {
   width: 474,
   height: 108,
 };
-// oImageButtonIntro.image.src = oImageButtonIntro.src;
+oImageButtonIntro.image.src = oImageButtonIntro.src;
 
 let oImageButtonCredit = {
   image: new Image(),
@@ -171,6 +178,18 @@ let oImageButtonCredit = {
   width: 108,
   height: 108,
 };
+
+let oImageButtonAfficherCredit = {
+  image: new Image(),
+  src: "./assets/images/Button-Carré.svg",
+  srcHover: "./assets/images/Button-Carré_hover.svg",
+  x: 985,
+  y: 50,
+  width: 100,
+  height: 100,
+};
+oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.src;
+
 // oImageButtonCredit.image.src = oImageButtonCredit.src;
 // -----------------------------------------------------------------------------
 // TEXTE
@@ -230,6 +249,10 @@ oImageTimEEVideo.src = "./assets/images/TIM-EE VID-EE-O no background.webp";
 
 let oImageTimEEArson = new Image();
 oImageTimEEArson.src = "./assets/images/TIM-EEarson.webp";
+
+let oImageCredit = new Image();
+// oImageCredit.src = "./assets/images/Crédit.svg";
+oImageCredit.src = "./assets/images/Crédit.webp";
 
 // =============================================================================
 // AUDIO
@@ -298,8 +321,8 @@ function boucleJeu() {
 
   if (etatJeu == "intro") {
     afficherIntro();
-    // randomText();
-    // DrawTextFunny();
+  } else if (etatJeu == "credit") {
+    afficherCredit();
   } else if (etatJeu == "tuto") {
     afficherTuto();
   } else if (etatJeu == "jeu") {
@@ -318,10 +341,40 @@ function clicCanvas(evenement) {
   if (etatJeu == "intro") {
     // verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
     if (
-      etatJeu == "intro" &&
-      verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonIntro.x,
+        oImageButtonIntro.y,
+        oImageButtonIntro.width,
+        oImageButtonIntro.height,
+      ) == true
     ) {
       etatJeu = "tuto";
+    } else if (
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonCredit.x,
+        oImageButtonCredit.y,
+        oImageButtonCredit.width,
+        oImageButtonCredit.height,
+      ) == true
+    ) {
+      etatJeu = "credit";
+    }
+  } else if (etatJeu == "credit") {
+    if (
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonAfficherCredit.x,
+        oImageButtonAfficherCredit.y,
+        oImageButtonAfficherCredit.width,
+        oImageButtonAfficherCredit.height,
+      ) == true
+    ) {
+      etatJeu = "intro";
     }
   } else if (etatJeu == "tuto") {
     etatJeu = "jeu";

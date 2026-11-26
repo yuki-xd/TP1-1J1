@@ -187,3 +187,9 @@ function afficherJeu() {
   // =============================================================================
   // console.log(oCarte.x, oCarte.y);
 }
+
+
+
+let listeCardsRandom =[
+  "red"
+]
