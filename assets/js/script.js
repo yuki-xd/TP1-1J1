@@ -378,7 +378,7 @@ function clicCanvas(evenement) {
       etatJeu = "intro";
       bCreditButtonOver = false;
     }
-  } 
+  }
   // ===========================================================================
   // QUAND ÉTAT JEU = TUTO --> JEU
   // ===========================================================================
@@ -386,13 +386,13 @@ function clicCanvas(evenement) {
     etatJeu = "jeu";
     oAudioBG.play();
     initJeu();
-  } 
+  }
   // ===========================================================================
-  // QUAND ÉTAT JEU = JEU 
+  // QUAND ÉTAT JEU = JEU
   // ===========================================================================
   else if (etatJeu == "jeu") {
     detectCarte(positionXCurseur, positionYCurseur);
-  } 
+  }
   // ===========================================================================
   // QUAND ÉTAT JEU = FIN --> RESET + INTRO
   // ===========================================================================
