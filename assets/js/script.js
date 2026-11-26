@@ -362,6 +362,7 @@ function clicCanvas(evenement) {
       ) == true
     ) {
       etatJeu = "credit";
+      bCreditXButtonOver = false;
     }
   } else if (etatJeu == "credit") {
     if (
@@ -375,6 +376,7 @@ function clicCanvas(evenement) {
       ) == true
     ) {
       etatJeu = "intro";
+      bCreditButtonOver = false;
     }
   } else if (etatJeu == "tuto") {
     etatJeu = "jeu";
