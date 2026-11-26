@@ -278,7 +278,7 @@ oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
 
 let minuterieJeu; // Temps restant pour le joueur
 let minuteriePlayer;
-let attentePaires; // Temps d'attente avant de faire apparaître une nouvelle pièce
+let attentePaires; // Temps d'attente
 let nNombrePaires; // Nombre de paires collectées par le joueur
 
 // =============================================================================
@@ -290,26 +290,12 @@ function init() {
   setInterval(boucleJeu, 1000 / 60);
   oCanvasHTML.addEventListener("click", clicCanvas);
   oCanvasHTML.addEventListener("mousemove", mouseMove);
-  // oCanvasHTML.addEventListener("mousemove", mouseMoveTimee);
-
-  // oCanvasHTML.addEventListener("mouseover", mouseOver);
 }
-
-// function mouseOver(event) {
-//   let positionXCurseur = event.offsetX;
-//   let positionYCurseur = event.offsetY;
-//   if (
-//     etatJeu == "intro" &&
-//     verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height) == true
-//   ) {
-//     oContexte.drawImage(oImageIntroButton1A, oIntroButton1A.x, oIntroButton1A.y, oIntroButton1A.width, oIntroButton1A.height);
-//   }
-// }
 
 function reinitialiser() {
   minuterieJeu = 0;
   minuteriePlayer = 0;
-  // attentePaires = 0;
+  attentePaires = 0;
   nNombrePaires = 0;
   nNombreErreuresPaires = 0;
   oAudioBG.currentTime = 0;
@@ -338,8 +324,13 @@ function clicCanvas(evenement) {
   let positionXCurseur = evenement.offsetX;
   let positionYCurseur = evenement.offsetY;
 
+  // =============================================================================
+  // QUAND ÉTAT JEU = INTRO
+  // =============================================================================
   if (etatJeu == "intro") {
-    // verifierCollisions(positionXCurseur, positionYCurseur, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
+    // -------------------------------------------------------------------------
+    // SI COLLISION AVEC CLIQUEZ POUR COMMENCER --> TUTO
+    // -------------------------------------------------------------------------
     if (
       verifierCollisions(
         positionXCurseur,
@@ -351,7 +342,11 @@ function clicCanvas(evenement) {
       ) == true
     ) {
       etatJeu = "tuto";
-    } else if (
+    }
+    // -------------------------------------------------------------------------
+    // SI COLLISION AVEC BOUTTON CRÉDIT --> CRÉDIT
+    // -------------------------------------------------------------------------
+    else if (
       verifierCollisions(
         positionXCurseur,
         positionYCurseur,
@@ -364,7 +359,12 @@ function clicCanvas(evenement) {
       etatJeu = "credit";
       bCreditXButtonOver = false;
     }
-  } else if (etatJeu == "credit") {
+  }
+  // ---------------------------------------------------------------------------
+  // =============================================================================
+  //QUAND ÉTAT JEU = CRÉDIT --> INTRO
+  // =============================================================================
+  else if (etatJeu == "credit") {
     if (
       verifierCollisions(
         positionXCurseur,
@@ -378,13 +378,25 @@ function clicCanvas(evenement) {
       etatJeu = "intro";
       bCreditButtonOver = false;
     }
-  } else if (etatJeu == "tuto") {
+  } 
+  // ===========================================================================
+  // QUAND ÉTAT JEU = TUTO --> JEU
+  // ===========================================================================
+  else if (etatJeu == "tuto") {
     etatJeu = "jeu";
     oAudioBG.play();
     initJeu();
-  } else if (etatJeu == "jeu") {
+  } 
+  // ===========================================================================
+  // QUAND ÉTAT JEU = JEU 
+  // ===========================================================================
+  else if (etatJeu == "jeu") {
     detectCarte(positionXCurseur, positionYCurseur);
-  } else if (etatJeu == "fin") {
+  } 
+  // ===========================================================================
+  // QUAND ÉTAT JEU = FIN --> RESET + INTRO
+  // ===========================================================================
+  else if (etatJeu == "fin") {
     reinitialiser();
     etatJeu = "intro";
   }

@@ -125,9 +125,7 @@ function afficherIntro() {
   oContexte.drawImage(oImageBGIntro, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
 
-  // =============================================================================
 
-  // =============================================================================
   // ===========================================================================
   // BOUTTON
   // ===========================================================================
@@ -139,6 +137,8 @@ function afficherIntro() {
   }
   oContexte.drawImage(oImageButtonCredit.image, oImageButtonCredit.x, oImageButtonCredit.y, oImageButtonCredit.width, oImageButtonCredit.height);
 
+// -----------------------------------------------------------------------------
+
   if (bIntroButtonOver == true) {
     oImageButtonIntro.image.src = oImageButtonIntro.srcHover;
 
@@ -149,7 +149,6 @@ function afficherIntro() {
 
     oContexte.font = "bold 35px pixel";
     oContexte.fillStyle = "#0f3f4a";
-    // oContexte.drawImage(oImageIntroButton1, oIntroButton1.x, oIntroButton1.y, oIntroButton1.width, oIntroButton1.height);
   }
   oContexte.drawImage(oImageButtonIntro.image, oImageButtonIntro.x, oImageButtonIntro.y, oImageButtonIntro.width, oImageButtonIntro.height);
   oContexte.fillText("Cliquez pour commencer", oImageButtonIntro.x + oImageButtonIntro.width / 2, oImageButtonIntro.y + 35);
@@ -159,18 +158,7 @@ function afficherIntro() {
   // ===========================================================================
   // CARTE
   // ===========================================================================
-  // oContexte.fillStyle = "#0F456B";
-  // // oContexte.fillRect(0, 0, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.fillRect(oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.fillRect(oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.fillRect(oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
 
-  // oContexte.globalAlpha = 0.4;
-
-  // oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.drawImage(oImageBackCard, oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.drawImage(oImageBackCard, oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  // oContexte.globalAlpha = 1;
   treeCardsMove();
 
   // =============================================================================
@@ -229,60 +217,7 @@ function afficherIntro() {
     }
   }
 
-
-  // ---------------------------------------------------------------------------
-  //Version avancé
-  // ---------------------------------------------------------------------------
-
-  // if (oCarte.x == 200) {
-  //   bPositionCardIntro1 = true;
-  // }
-  // else if (oCarte.x == 100) {
-  //   bPositionCardIntro1 = false;
-  // }
-  // (!bPositionCardIntro1) ? oCarte.x++ : oCarte.x--;
-  // ---------------------------------------------------------------------------
-
-  // ===========================================================================
-
-  // ---------------------------------------------------------------------------
-  // Version simple
-  // ---------------------------------------------------------------------------
-  // if (oCarte.x < 200 && !bPositionCardIntro1) {
-  //   oCarte.x += 0.25;
-
-  //   if (oCarte.x == 200) {
-  //     bPositionCardIntro1 = true;
-  //   }
-  // } else if (oCarte.x > 100 && bPositionCardIntro1) {
-  //   oCarte.x -= 0.25;
-
-  //   if (oCarte.x == 100) {
-  //     bPositionCardIntro1 = false;
-  //   }
-  // }
-  // ===========================================================================
-
 }
 
-function DrawTextFunny() {
-  if (nRandomText == 1) {
-    oContexte.drawImage(oImageBinary, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 2) {
-    oContexte.drawImage(oImageBinary2, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 3) {
-    oContexte.drawImage(oImageGambling, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 4) {
-    oContexte.drawImage(oImageHey, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 5) {
-    oContexte.drawImage(oImageMention, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 6) {
-    oContexte.drawImage(oImageSOGEESPY, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 7) {
-    oContexte.drawImage(oImageUmmm, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  } else if (nRandomText == 8) {
-    oContexte.drawImage(oImageVtuber, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
-  }
-}
 
 
