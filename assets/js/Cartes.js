@@ -28,8 +28,8 @@ function CartePlacement() {
 
   oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
-let carteRandom;
 
+let carteRandom;
 function CarteRandom() {
   carteRandom = Math.floor(Math.random() * listePositionCards2.length);
 

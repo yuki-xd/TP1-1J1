@@ -159,18 +159,19 @@ function afficherIntro() {
   // ===========================================================================
   // CARTE
   // ===========================================================================
-  oContexte.fillStyle = "#0F456B";
-  // oContexte.fillRect(0, 0, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.fillStyle = "#0F456B";
+  // // oContexte.fillRect(0, 0, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.fillRect(oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.fillRect(oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.fillRect(oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
 
-  oContexte.globalAlpha = 0.4;
+  // oContexte.globalAlpha = 0.4;
 
-  oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.globalAlpha = 1;
+  // oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.drawImage(oImageBackCard, oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.drawImage(oImageBackCard, oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
+  // oContexte.globalAlpha = 1;
+  treeCardsMove();
 
   // =============================================================================
   // TIM-EE OVER
@@ -228,15 +229,7 @@ function afficherIntro() {
     }
   }
 
-  // ---------------------------------------------------------------------------
 
-  // ---------------------------------------------------------------------------
-  // console.log(oIntroLogoEarL.y, oIntroLogoEarR.y);
-  // console.log(bTimeeOver);
-
-  // titledraw();
-
-  // oContexte.drawImage(oImageLogoFace1, oIntroLogoFace1.x, oIntroLogoFace1.y, oIntroLogoFace1.width, oIntroLogoFace1.height);
   // ---------------------------------------------------------------------------
   //Version avancé
   // ---------------------------------------------------------------------------
@@ -255,36 +248,22 @@ function afficherIntro() {
   // ---------------------------------------------------------------------------
   // Version simple
   // ---------------------------------------------------------------------------
-  if (oCarte.x < 200 && !bPositionCardIntro1) {
-    oCarte.x += 0.25;
+  // if (oCarte.x < 200 && !bPositionCardIntro1) {
+  //   oCarte.x += 0.25;
 
-    if (oCarte.x == 200) {
-      bPositionCardIntro1 = true;
-    }
-  } else if (oCarte.x > 100 && bPositionCardIntro1) {
-    oCarte.x -= 0.25;
+  //   if (oCarte.x == 200) {
+  //     bPositionCardIntro1 = true;
+  //   }
+  // } else if (oCarte.x > 100 && bPositionCardIntro1) {
+  //   oCarte.x -= 0.25;
 
-    if (oCarte.x == 100) {
-      bPositionCardIntro1 = false;
-    }
-  }
+  //   if (oCarte.x == 100) {
+  //     bPositionCardIntro1 = false;
+  //   }
+  // }
   // ===========================================================================
 
-  // console.log(oCarte.x, bPositionCardIntro1);
-
-  // ---------------------------------------------------------------------------
 }
-// let bRandomText = false;
-// function randomText() {
-//   if (nRandomText == 0 && !bRandomText) {
-//     // nRandomText = Math.floor(Math.random() * 10);
-//     let nRandomText = Math.floor(Math.random() * 10 + 1);
-//     console.log(nRandomText);
-//     if (nRandomText <= 8) {
-//       bRandomText = true;
-//     }
-//   }
-// }
 
 function DrawTextFunny() {
   if (nRandomText == 1) {
@@ -306,52 +285,4 @@ function DrawTextFunny() {
   }
 }
 
-function afficherCredit() {
-  // ---------------------------------------------------------------------------
-  oContexte.fillStyle = "#356689";
-  oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
-  oContexte.globalAlpha = 0.1;
-  oContexte.drawImage(oImageBGIntro, 0, 0, nLargeurCanvas, nHauteurCanvas);
-  oContexte.globalAlpha = 1;
-  // -----------------------------------------------------------------------------
-  oContexte.fillStyle = "#0F456B";
-  // oContexte.fillRect(0, 0, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.fillRect(oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
 
-  oContexte.globalAlpha = 0.4;
-
-  oContexte.drawImage(oImageBackCard, oCarte.x + 225, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 350, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.drawImage(oImageBackCard, oCarte.x + 475, oCarte.y - 120, oCarte.width - 50, oCarte.height - 50);
-  oContexte.globalAlpha = 1;
-  if (oCarte.x < 200 && !bPositionCardIntro1) {
-    oCarte.x += 0.25;
-
-    if (oCarte.x == 200) {
-      bPositionCardIntro1 = true;
-    }
-  } else if (oCarte.x > 100 && bPositionCardIntro1) {
-    oCarte.x -= 0.25;
-
-    if (oCarte.x == 100) {
-      bPositionCardIntro1 = false;
-    }
-  }
-  // ---------------------------------------------------------------------------
-  oContexte.drawImage(oImageCredit, oCredit.x, oCredit.y, oCredit.width, oCredit.height);
-console.log(bCreditXButtonOver);
-  if (bCreditXButtonOver == true) {
-    oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
-  } else {
-    oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.src;
-  }
-  oContexte.drawImage(
-    oImageButtonAfficherCredit.image,
-    oImageButtonAfficherCredit.x,
-    oImageButtonAfficherCredit.y,
-    oImageButtonAfficherCredit.width,
-    oImageButtonAfficherCredit.height,
-  );
-}
