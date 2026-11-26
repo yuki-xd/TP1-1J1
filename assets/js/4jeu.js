@@ -7,7 +7,9 @@ function initJeu() {
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGJeu, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
+
   CartePlacement();
+  CarteRandom();
 }
 
 function detectCarte(positionXCurseur, positionYCurseur) {
@@ -36,14 +38,14 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 function afficherJeu() {
   oContexte.clearRect(0, 0, oCanvasHTML.width, 125);
 
-    oContexte.fillStyle = "#356689";
+  oContexte.fillStyle = "#356689";
   oContexte.fillRect(0, 0, oCanvasHTML.width, 125);
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGJeuScore, 0, 0, nLargeurCanvas, 125);
   oContexte.globalAlpha = 1;
 
-  CarteRandom();
-  
+  // CarteRandom();
+
   dessinerTitre();
   dessinerTemps();
   dessinerPaires();
@@ -189,7 +191,38 @@ function afficherJeu() {
 }
 
 
+// =============================================================================
+// FUNCTIONS
+// =============================================================================
 
-let listeCardsRandom =[
-  "red"
-]
+function dessinerTemps() {
+  oContexte.font = "25px OCR";
+  oContexte.fillStyle = "goldenrod";
+  oContexte.textAlign = "left";
+  oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 100, 50);
+}
+
+function dessinerPaires() {
+  oContexte.font = "25px OCR";
+  oContexte.fillStyle = "goldenrod";
+  oContexte.textAlign = "right";
+  // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+
+  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 100, 50);
+}
+function dessinerTitre() {
+  oContexte.font = "bold 50px pixel";
+  oContexte.fillStyle = "goldenrod";
+  oContexte.textAlign = "center";
+  oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
+  oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
+
+  oContexte.drawImage(oImageLogoTexte.image, oImageLogoTexte.x, oImageLogoTexte.y, oImageLogoTexte.width, oImageLogoTexte.height);
+}
+// function dessinerImageBack() {
+//   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
+// }
+
+function dessinerImage() {
+  oContexte.drawImage(oImageTimEEBean, oCarte.x, oCarte.y);
+}

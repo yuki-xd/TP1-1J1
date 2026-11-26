@@ -34,7 +34,7 @@ function afficherCredit() {
   // }
   // ---------------------------------------------------------------------------
   oContexte.drawImage(oImageCredit, oCredit.x, oCredit.y, oCredit.width, oCredit.height);
-  console.log(bCreditXButtonOver);
+  // console.log(bCreditXButtonOver);
   if (bCreditXButtonOver == true) {
     oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
   } else {

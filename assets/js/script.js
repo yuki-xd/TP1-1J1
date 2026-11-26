@@ -122,8 +122,8 @@ oImageLogoEarL.src = "./assets/images/Match_the_TIM-EE!_logo_EAR_L.webp";
 let oImageLogoEarR = new Image();
 oImageLogoEarR.src = "./assets/images/Match_the_TIM-EE!_logo_EAR_R.webp";
 
-// let oImageLogoFace = new Image();
-// oImageLogoFace.src = "./assets/images/Match_the_TIM-EE!_logo.webp";
+let oImageLogoJeu = new Image();
+oImageLogoJeu.src = "./assets/images/Match_the_TIM-EE!_logo.svg";
 
 // let oImageLogoFace2 = new Image();
 // oImageLogoFace2.src = "./assets/images/Match_the_TIM-EE!_logo2.webp";
@@ -190,6 +190,15 @@ let oImageButtonAfficherCredit = {
 };
 oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.src;
 
+let oImageLogoTexte = {
+  image: new Image(),
+  src: "./assets/images/Match_the_TIM-EE!_logoTEXTE.webp",
+  x: 520,
+  y: 16,
+  width: 260,
+  height: 123.5,
+};
+oImageLogoTexte.image.src = oImageLogoTexte.src;
 // oImageButtonCredit.image.src = oImageButtonCredit.src;
 // -----------------------------------------------------------------------------
 // TEXTE
@@ -209,7 +218,7 @@ let oImageBackCard = new Image();
 oImageBackCard.src = "./assets/images/PokéTIM-EE Card.webp";
 
 let oImageTimEEBean = new Image();
-oImageTimEEBean.src = "./assets/images/Bean-EE no background.webp";
+oImageTimEEBean.src = "./assets/images/Bean_TIM-EE no background.webp";
 
 let oImageTimEECam = new Image();
 oImageTimEECam.src = "./assets/images/cam_TIM-EE.webp";
@@ -236,7 +245,7 @@ let oImageTimEEPixel = new Image();
 oImageTimEEPixel.src = "./assets/images/Pixel_TIM-EE.png";
 
 let oImageTimEESage = new Image();
-oImageTimEESage.src = "./assets/images/sage_TIM-EE.webp";
+oImageTimEESage.src = "./assets/images/sadge_TIM-EE.webp";
 
 let oImageTimEETadah = new Image();
 oImageTimEETadah.src = "./assets/images/tadah_TIM-EE.webp";
@@ -250,9 +259,7 @@ oImageTimEEVideo.src = "./assets/images/TIM-EE VID-EE-O no background.webp";
 let oImageTimEEArson = new Image();
 oImageTimEEArson.src = "./assets/images/TIM-EEarson.webp";
 
-let oImageCredit = new Image();
 // oImageCredit.src = "./assets/images/Crédit.svg";
-oImageCredit.src = "./assets/images/Crédit.webp";
 
 // =============================================================================
 // AUDIO
@@ -278,8 +285,9 @@ oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
 
 let minuterieJeu; // Temps restant pour le joueur
 let minuteriePlayer;
-let attentePaires; // Temps d'attente
-let nNombrePaires; // Nombre de paires collectées par le joueur
+// let nAttemps;
+// let attentePaires; // Temps d'attente
+// let nNombrePaires; // Nombre de paires collectées par le joueur
 
 // =============================================================================
 //
@@ -402,43 +410,15 @@ function clicCanvas(evenement) {
   }
 }
 
-function verifierCard(positionXCurseur, positionYCurseur) {
-  let bCollision = verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height);
-  if (bCollision === true) {
-    // dessinerImage();
-    nNombrePaires++;
-    oAudioFlipCard.play();
-  }
-}
-
-function dessinerTemps() {
-  oContexte.font = "25px OCR";
-  oContexte.fillStyle = "goldenrod";
-  oContexte.textAlign = "left";
-  oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 100, 50);
-}
-
-function dessinerPaires() {
-  oContexte.font = "25px OCR";
-  oContexte.fillStyle = "goldenrod";
-  oContexte.textAlign = "right";
-  // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
-
-  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 100, 50);
-}
-function dessinerTitre() {
-  oContexte.font = "bold 50px pixel";
-  oContexte.fillStyle = "goldenrod";
-  oContexte.textAlign = "center";
-  oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
-  oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
-}
-// function dessinerImageBack() {
-//   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
+// function verifierCard(positionXCurseur, positionYCurseur) {
+//   let bCollision = verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height);
+//   if (bCollision === true) {
+//     // dessinerImage();
+//     nNombrePaires++;
+//     oAudioFlipCard.play();
+//   }
 // }
-function dessinerImage() {
-  oContexte.drawImage(oImageTimEEBean, oCarte.x, oCarte.y);
-}
+
 
 function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height) {
   // oContexte.fillStyle = "#fff"

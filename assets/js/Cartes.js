@@ -10,6 +10,7 @@ function CartePlacement() {
       let posX = oCarte.x + 160 * bPlaceCardsRow;
       let posY = oCarte.y + 160 * bPlaceCardsColumn;
       listePositionCards2.push({ posX, posY });
+      aListeCardsRandom.push({ posX, posY });
 
       bPlaceCardsRow++;
     } else if (bPlaceCardsRow == 6) {
@@ -22,6 +23,7 @@ function CartePlacement() {
     }
   }
   console.log(listePositionCards2);
+  // console.log(aListeCardsRandomX);
 
   bPlaceCardsColumn = 0;
   bPlaceCardsRow = 0;
@@ -29,12 +31,60 @@ function CartePlacement() {
   oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
 
-let carteRandom;
-function CarteRandom() {
-  carteRandom = Math.floor(Math.random() * listePositionCards2.length);
+let aListeCardsRandom = [
+  "bean",
+  "bean",
+  "cam",
+  "cam",
+  "cool",
+  "cool",
+  "crochet",
+  "crochet",
+  "glasses",
+  "glasses",
+  "happy",
+  "happy",
+  "money",
+  "money",
+  "sadge",
+  "sadge",
+  "tadah",
+  "tadah",
+  "vid",
+  "vid",
+  "arson",
+  "arson",
+  "tadah-bug",
+  "tadah-bug",
+];
 
-  return listePositionCards2[carteRandom];
+// let aListeCardsRandomX = listePositionCards2.posX[];
+// let aListeCardsRandomY = listePositionCards2.posY[];
+console.log(aListeCardsRandom);
+
+let aCardsRandomEtats = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+let nFirstCard = -1;
+let nSecondCard = -1;
+
+let bAttentePaires; // Temps d'attente
+let nAttempts = 0;
+let nNombrePaires = 0; // Nombre de paires collectées par le joueur
+
+// let carteRandom;
+function CarteRandom() {
+  for (let i = 0; 1 < aListeCardsRandom.length; i++) {
+    let nCarteRandom = Math.floor(Math.random() * aListeCardsRandom.length);
+
+    let sWaitCard = aListeCardsRandom[i];
+
+    aListeCardsRandom[i] = aListeCardsRandom[nCarteRandom];
+
+    aListeCardsRandom[nCarteRandom] = sWaitCard;
+    console.log(aListeCardsRandom);
+  }
+
+  // return listePositionCards2[carteRandom];
   // listePositionCards2.splice(carteRandom, 1);
-  
 }
-console.log(carteRandom, CarteRandom);
+// console.log(carteRandom, CarteRandom);
