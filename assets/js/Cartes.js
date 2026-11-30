@@ -9,8 +9,9 @@ function CartePlacement() {
 
       let posX = oCarte.x + 160 * bPlaceCardsRow;
       let posY = oCarte.y + 160 * bPlaceCardsColumn;
-      listePositionCards2.push({ posX, posY });
-      aListeCardsRandom.push({ posX, posY });
+      let etat = 0;
+      aListePositionCards2.push({ posX, posY, etat });
+      // aListeCardsRandom.push({ posX, posY });
 
       bPlaceCardsRow++;
     } else if (bPlaceCardsRow == 6) {
@@ -22,50 +23,64 @@ function CartePlacement() {
       }
     }
   }
-  console.log(listePositionCards2);
+  // console.log(aListePositionCards2);
+
   // console.log(aListeCardsRandomX);
 
   bPlaceCardsColumn = 0;
   bPlaceCardsRow = 0;
 
-  oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
+  // oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
 
-let aListeCardsRandom = [
-  "bean",
-  "bean",
-  "cam",
-  "cam",
-  "cool",
-  "cool",
-  "crochet",
-  "crochet",
-  "glasses",
-  "glasses",
-  "happy",
-  "happy",
-  "money",
-  "money",
-  "sadge",
-  "sadge",
-  "tadah",
-  "tadah",
-  "vid",
-  "vid",
-  "arson",
-  "arson",
-  "tadah-bug",
-  "tadah-bug",
+let aListeCardsBase = [
+  { name: "bean", image: new Image(), src: "./assets/images/Bean_TIM-EE no background.webp" },
+  { name: "bean", image: new Image(), src: "./assets/images/Bean_TIM-EE no background.webp" },
+
+  { name: "cam", image: new Image(), src: "./assets/images/cam_TIM-EE.webp" },
+  { name: "cam", image: new Image(), src: "./assets/images/cam_TIM-EE.webp" },
+
+  { name: "cool", image: new Image(), src: "./assets/images/cool_TIM-EE.webp" },
+  { name: "cool", image: new Image(), src: "./assets/images/cool_TIM-EE.webp" },
+
+  { name: "crochet", image: new Image(), src: "./assets/images/crochet-sticker_TIM-EE.webp" },
+  { name: "crochet", image: new Image(), src: "./assets/images/crochet-sticker_TIM-EE.webp" },
+
+  { name: "glasses", image: new Image(), src: "./assets/images/glasses_TIM-EE.webp" },
+  { name: "glasses", image: new Image(), src: "./assets/images/glasses_TIM-EE.webp" },
+
+  { name: "happy", image: new Image(), src: "./assets/images/happy_TIM-EE.webp" },
+  { name: "happy", image: new Image(), src: "./assets/images/happy_TIM-EE.webp" },
+
+  { name: "money", image: new Image(), src: "./assets/images/money_TIM-EE.webp" },
+  { name: "money", image: new Image(), src: "./assets/images/money_TIM-EE.webp" },
+
+  { name: "sadge", image: new Image(), src: "./assets/images/sadge_TIM-EE.webp" },
+  { name: "sadge", image: new Image(), src: "./assets/images/sadge_TIM-EE.webp" },
+
+  { name: "tadah", image: new Image(), src: "./assets/images/tadah_TIM-EE.webp" },
+  { name: "tadah", image: new Image(), src: "./assets/images/tadah_TIM-EE.webp" },
+
+  { name: "vid", image: new Image(), src: "./assets/images/TIM-EE VID-EE-O no background.webp" },
+  { name: "vid", image: new Image(), src: "./assets/images/TIM-EE VID-EE-O no background.webp" },
+
+  { name: "arson", image: new Image(), src: "./assets/images/TIM-EEarson.webp" },
+  { name: "arson", image: new Image(), src: "./assets/images/TIM-EEarson.webp" },
+
+  { name: "tadah-bug", image: new Image(), src: "./assets/images/tadah-bug_TIM-EE.webp" },
+  { name: "tadah-bug", image: new Image(), src: "./assets/images/tadah-bug_TIM-EE.webp" },
 ];
+for (let i = 0; i < aListeCardsBase.length; i++) {
+  aListeCardsBase[i].image.src = aListeCardsBase[i].src;
+  console.log(aListeCardsBase[i].image);
+}
 
-// let aListeCardsRandomX = listePositionCards2.posX[];
-// let aListeCardsRandomY = listePositionCards2.posY[];
-console.log(aListeCardsRandom);
+let aListeCards = aListeCardsBase;
 
-let aCardsRandomEtats = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+// console.log(aListeCardsRandom);
 
-let nFirstCard = -1;
-let nSecondCard = -1;
+let cardA = -1;
+let cardB = -1;
 
 let bAttentePaires; // Temps d'attente
 let nAttempts = 0;
@@ -73,18 +88,19 @@ let nNombrePaires = 0; // Nombre de paires collectées par le joueur
 
 // let carteRandom;
 function CarteRandom() {
-  for (let i = 0; 1 < aListeCardsRandom.length; i++) {
-    let nCarteRandom = Math.floor(Math.random() * aListeCardsRandom.length);
+  for (let i = 0; i < aListePositionCards2.length; i++) {
+    let nRandomCard = Math.floor(Math.random() * aListeCards.length);
 
-    let sWaitCard = aListeCardsRandom[i];
+    aListePositionCards2[i].cardName = aListeCards[nRandomCard].name;
+    aListePositionCards2[i].image = aListeCards[nRandomCard].image;
 
-    aListeCardsRandom[i] = aListeCardsRandom[nCarteRandom];
+    aListeCards.splice(nRandomCard, 1);
 
-    aListeCardsRandom[nCarteRandom] = sWaitCard;
-    console.log(aListeCardsRandom);
+    oContexte.drawImage(aListePositionCards2[i].image, aListePositionCards2[i].posX, aListePositionCards2[i].posY, oCarte.width, oCarte.height);
   }
 
-  // return listePositionCards2[carteRandom];
-  // listePositionCards2.splice(carteRandom, 1);
+  // console.log(aListeCards);
+
+  // console.log(aListePositionCards2);
 }
 // console.log(carteRandom, CarteRandom);

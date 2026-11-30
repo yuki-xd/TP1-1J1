@@ -14,14 +14,14 @@ function initJeu() {
 
 function detectCarte(positionXCurseur, positionYCurseur) {
   let nPositionInList = 0;
-  let nListLength = listePositionCards2.length;
+  let nListLength = aListePositionCards2.length;
   while (nPositionInList < nListLength) {
     if (
       verifierCollisions(
         positionXCurseur,
         positionYCurseur,
-        listePositionCards2[nPositionInList].posX,
-        listePositionCards2[nPositionInList].posY,
+        aListePositionCards2[nPositionInList].posX,
+        aListePositionCards2[nPositionInList].posY,
         150,
         150,
       )
@@ -190,7 +190,6 @@ function afficherJeu() {
   // console.log(oCarte.x, oCarte.y);
 }
 
-
 // =============================================================================
 // FUNCTIONS
 // =============================================================================
@@ -223,6 +222,6 @@ function dessinerTitre() {
 //   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);
 // }
 
-function dessinerImage() {
-  oContexte.drawImage(oImageTimEEBean, oCarte.x, oCarte.y);
-}
+// function dessinerImage() {
+//   oContexte.drawImage(oImageTimEEBean, oCarte.x, oCarte.y);
+// }

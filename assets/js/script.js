@@ -79,7 +79,7 @@ let oCredit = {
 //
 // =============================================================================
 
-let listePositionCards2 = [];
+let aListePositionCards2 = [];
 // let oCarte.x = 175;
 // let oCarte.y = 150;
 
@@ -217,49 +217,50 @@ oImageLogoTexte.image.src = oImageLogoTexte.src;
 let oImageBackCard = new Image();
 oImageBackCard.src = "./assets/images/PokéTIM-EE Card.webp";
 
-let oImageTimEEBean = new Image();
-oImageTimEEBean.src = "./assets/images/Bean_TIM-EE no background.webp";
+// let oImageTimEEBean = new Image();
+// oImageTimEEBean.src = "./assets/images/Bean_TIM-EE no background.webp";
 
-let oImageTimEECam = new Image();
-oImageTimEECam.src = "./assets/images/cam_TIM-EE.webp";
+// let oImageTimEECam = new Image();
+// oImageTimEECam.src = "./assets/images/cam_TIM-EE.webp";
 
-let oImageTimEECool = new Image();
-oImageTimEECool.src = "./assets/images/cool_TIM-EE.webp";
+// let oImageTimEECool = new Image();
+// oImageTimEECool.src = "./assets/images/cool_TIM-EE.webp";
 
-let oImageTimEECrochet = new Image();
-oImageTimEECrochet.src = "./assets/images/crochet-sticker_TIM-EE.webp";
+// let oImageTimEECrochet = new Image();
+// oImageTimEECrochet.src = "./assets/images/crochet-sticker_TIM-EE.webp";
 
-let oImageTimEEGlasses = new Image();
-oImageTimEEGlasses.src = "./assets/images/glasses_TIM-EE.webp";
+// let oImageTimEEGlasses = new Image();
+// oImageTimEEGlasses.src = "./assets/images/glasses_TIM-EE.webp";
 
-let oImageTimEEHappy = new Image();
-oImageTimEEHappy.src = "./assets/images/happy_TIM-EE.webp";
+// let oImageTimEEHappy = new Image();
+// oImageTimEEHappy.src = "./assets/images/happy_TIM-EE.webp";
 
-let oImageTimEEHappyBug = new Image();
-oImageTimEEHappyBug.src = "./assets/images/happy-bug_TIM-EE.webp";
+// let oImageTimEEHappyBug = new Image();
+// oImageTimEEHappyBug.src = "./assets/images/happy-bug_TIM-EE.webp";
 
-let oImageTimEEMoney = new Image();
-oImageTimEEMoney.src = "./assets/images/money_TIM-EE.webp";
+// let oImageTimEEMoney = new Image();
+// oImageTimEEMoney.src = "./assets/images/money_TIM-EE.webp";
 
-let oImageTimEEPixel = new Image();
-oImageTimEEPixel.src = "./assets/images/Pixel_TIM-EE.png";
+// let oImageTimEEPixel = new Image();
+// oImageTimEEPixel.src = "./assets/images/Pixel_TIM-EE.png";
 
-let oImageTimEESage = new Image();
-oImageTimEESage.src = "./assets/images/sadge_TIM-EE.webp";
+// let oImageTimEESage = new Image();
+// oImageTimEESage.src = "./assets/images/sadge_TIM-EE.webp";
 
-let oImageTimEETadah = new Image();
-oImageTimEETadah.src = "./assets/images/tadah_TIM-EE.webp";
+// let oImageTimEETadah = new Image();
+// oImageTimEETadah.src = "./assets/images/tadah_TIM-EE.webp";
 
-let oImageTimEETadahBug = new Image();
-oImageTimEETadahBug.src = "./assets/images/tadah-bug_TIM-EE.webp";
+// let oImageTimEETadahBug = new Image();
+// oImageTimEETadahBug.src = "./assets/images/tadah-bug_TIM-EE.webp";
 
-let oImageTimEEVideo = new Image();
-oImageTimEEVideo.src = "./assets/images/TIM-EE VID-EE-O no background.webp";
+// let oImageTimEEVideo = new Image();
+// oImageTimEEVideo.src = "./assets/images/TIM-EE VID-EE-O no background.webp";
 
-let oImageTimEEArson = new Image();
-oImageTimEEArson.src = "./assets/images/TIM-EEarson.webp";
+// let oImageTimEEArson = new Image();
+// oImageTimEEArson.src = "./assets/images/TIM-EEarson.webp";
 
-// oImageCredit.src = "./assets/images/Crédit.svg";
+let oImageCredit = new Image();
+oImageCredit.src = "./assets/images/Crédit.webp";
 
 // =============================================================================
 // AUDIO
@@ -418,7 +419,6 @@ function clicCanvas(evenement) {
 //     oAudioFlipCard.play();
 //   }
 // }
-
 
 function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height) {
   // oContexte.fillStyle = "#fff"
