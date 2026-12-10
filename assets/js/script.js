@@ -169,6 +169,9 @@ let oImageButtonIntro = {
 };
 oImageButtonIntro.image.src = oImageButtonIntro.src;
 
+
+
+
 let oImageButtonCredit = {
   image: new Image(),
   src: "./assets/images/Button-Crédit.svg",

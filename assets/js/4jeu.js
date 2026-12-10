@@ -14,7 +14,7 @@ function initJeu() {
 
 function detectCarte(positionXCurseur, positionYCurseur) {
   for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
-    if (
+    if ( 
       verifierCollisions(
         positionXCurseur,
         positionYCurseur,
