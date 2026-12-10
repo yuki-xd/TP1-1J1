@@ -100,7 +100,7 @@ let nRandomText = Math.floor(Math.random() * 8 + 1);
 
 let oImageBGJeu = new Image();
 // oImageBGJeu.opacity = 0.5;
-oImageBGJeu.src = "./assets/images/Background_Jeu.jpg";
+oImageBGJeu.src = "./assets/images/Background_JEU.jpg";
 
 // oImageBGJeu.src = "./assets/images/fond.jpg";
 
