@@ -152,12 +152,11 @@ oImageVtuber.src = "./assets/images/Intro_Texte_Vtuberr.webp";
 // BUTTON
 // -----------------------------------------------------------------------------
 
-let oImageIntroButton1 = new Image();
-oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
+// let oImageIntroButton1 = new Image();
+// oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
-// let oImageIntroButton1A = new Image();
-// oImageIntroButton1A.src = "./assets/images/Button-Cliquez_pour_commencer1_hover.svg";
-
+let oImageButtonIntroHover = new Image();
+oImageButtonIntroHover.src = "./assets/images/Button-Cliquez_pour_commencer1_hover.svg";
 let oImageButtonIntro = {
   image: new Image(),
   src: "./assets/images/Button-Cliquez_pour_commencer1.svg",
@@ -167,13 +166,11 @@ let oImageButtonIntro = {
   width: 474,
   height: 108,
 };
-oImageButtonIntro.image.src = oImageButtonIntro.srcHover;
+// oImageButtonIntro.image.src = oImageButtonIntro.srcHover;
 oImageButtonIntro.image.src = oImageButtonIntro.src;
 
-
-
-
-
+let oImageButtonCreditHover = new Image();
+oImageButtonCreditHover.src = "./assets/images/Button-Crédit_hover.svg";
 let oImageButtonCredit = {
   image: new Image(),
   src: "./assets/images/Button-Crédit.svg",
@@ -183,7 +180,10 @@ let oImageButtonCredit = {
   width: 108,
   height: 108,
 };
+oImageButtonCredit.image.src = oImageButtonCredit.src;
 
+let oImageButtonAfficherCreditHover = new Image();
+oImageButtonAfficherCreditHover.src = "./assets/images/Button-Carré_hover.svg";
 let oImageButtonAfficherCredit = {
   image: new Image(),
   src: "./assets/images/Button-Carré.svg",
@@ -193,6 +193,7 @@ let oImageButtonAfficherCredit = {
   width: 100,
   height: 100,
 };
+// oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
 oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.src;
 
 let oImageLogoTexte = {
