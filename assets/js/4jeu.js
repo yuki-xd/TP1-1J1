@@ -13,9 +13,7 @@ function initJeu() {
 }
 
 function detectCarte(positionXCurseur, positionYCurseur) {
-  let nPositionInList = 0;
-  let nListLength = aListePositionCards2.length;
-  while (nPositionInList < nListLength) {
+  for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
     if (
       verifierCollisions(
         positionXCurseur,
@@ -27,9 +25,17 @@ function detectCarte(positionXCurseur, positionYCurseur) {
       )
     ) {
       console.log("Carte " + (nPositionInList + 1) + " cliqué");
+
+      aListePositionCards2[nPositionInList].etat = 1;
+      oContexte.drawImage(
+        aListePositionCards2[nPositionInList].image,
+        aListePositionCards2[nPositionInList].posX,
+        aListePositionCards2[nPositionInList].posY,
+        oCarte.width,
+        oCarte.height,
+      );
       nNombrePaires++;
     }
-    nPositionInList++;
   }
 }
 // =============================================================================

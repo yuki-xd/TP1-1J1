@@ -23,7 +23,7 @@ function CartePlacement() {
       }
     }
   }
-  // console.log(aListePositionCards2);
+  console.log(aListePositionCards2);
 
   // console.log(aListeCardsRandomX);
 
@@ -72,8 +72,10 @@ let aListeCardsBase = [
 ];
 for (let i = 0; i < aListeCardsBase.length; i++) {
   aListeCardsBase[i].image.src = aListeCardsBase[i].src;
-  console.log(aListeCardsBase[i].image);
+  // console.log(aListeCardsBase[i].image);
+  
 }
+console.log(aListeCardsBase);
 
 let aListeCards = aListeCardsBase;
 
@@ -96,7 +98,7 @@ function CarteRandom() {
 
     aListeCards.splice(nRandomCard, 1);
 
-    oContexte.drawImage(aListePositionCards2[i].image, aListePositionCards2[i].posX, aListePositionCards2[i].posY, oCarte.width, oCarte.height);
+    // oContexte.drawImage(aListePositionCards2[i].image, aListePositionCards2[i].posX, aListePositionCards2[i].posY, oCarte.width, oCarte.height);
   }
 
   // console.log(aListeCards);
