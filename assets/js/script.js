@@ -167,7 +167,9 @@ let oImageButtonIntro = {
   width: 474,
   height: 108,
 };
+oImageButtonIntro.image.src = oImageButtonIntro.srcHover;
 oImageButtonIntro.image.src = oImageButtonIntro.src;
+
 
 
 

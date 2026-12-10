@@ -12,9 +12,10 @@ function initJeu() {
   CarteRandom();
 }
 
+// let nCarteTourne = 0;
 function detectCarte(positionXCurseur, positionYCurseur) {
   for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
-    if ( 
+    if (
       verifierCollisions(
         positionXCurseur,
         positionYCurseur,
@@ -23,6 +24,8 @@ function detectCarte(positionXCurseur, positionYCurseur) {
         150,
         150,
       )
+      //  &&
+      // nCarteTourne <= 1
     ) {
       console.log("Carte " + (nPositionInList + 1) + " cliqué");
 
@@ -35,6 +38,8 @@ function detectCarte(positionXCurseur, positionYCurseur) {
         oCarte.height,
       );
       nNombrePaires++;
+      // nCarteTourne++;
+      // console.log(nCarteTourne);
     }
   }
 }
