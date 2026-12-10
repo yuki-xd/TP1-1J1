@@ -12,6 +12,7 @@ function initJeu() {
   CarteRandom();
 }
 
+let aListeCardsTurn = [];
 // let nCarteTourne = 0;
 function detectCarte(positionXCurseur, positionYCurseur) {
   for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
@@ -23,9 +24,9 @@ function detectCarte(positionXCurseur, positionYCurseur) {
         aListePositionCards2[nPositionInList].posY,
         150,
         150,
-      )
-      //  &&
-      // nCarteTourne <= 1
+      ) &&
+      aListeCardsTurn.length < 2 &&
+      aListePositionCards2[nPositionInList].etat === 0
     ) {
       console.log("Carte " + (nPositionInList + 1) + " cliqué");
 
@@ -37,11 +38,36 @@ function detectCarte(positionXCurseur, positionYCurseur) {
         oCarte.width,
         oCarte.height,
       );
-      nNombrePaires++;
       // nCarteTourne++;
-      // console.log(nCarteTourne);
+
+      aListeCardsTurn.push(nPositionInList);
+
+      if (aListeCardsTurn.length === 2) {
+        setTimeout(turnBackCards, 1500);
+        console.log(aListeCardsTurn);
+
+        // nCarteTourne = 0;
+      }
     }
   }
+}
+function turnBackCards() {
+  if (aListePositionCards2[aListeCardsTurn[0]].cardName === aListePositionCards2[aListeCardsTurn[1]].cardName) {
+    nNombrePaires++;
+  } else {
+    for (let i = 0; i < aListeCardsTurn.length; i++) {
+      oContexte.drawImage(
+        oImageBackCard,
+        aListePositionCards2[aListeCardsTurn[i]].posX,
+        aListePositionCards2[aListeCardsTurn[i]].posY,
+        oCarte.width,
+        oCarte.height,
+      );
+      aListePositionCards2[aListeCardsTurn[i]].etat = 0;
+    }
+  }
+  aListeCardsTurn = [];
+  // console.log(aListePositionCards2[aListeCardsTurn]);
 }
 // =============================================================================
 // AFFICHER JEU ==> KEEP REFRESH
