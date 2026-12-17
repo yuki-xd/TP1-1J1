@@ -32,6 +32,10 @@ function afficherCredit() {
   //     bPositionCardIntro1 = false;
   //   }
   // }
+
+  // ---------------------------------------------------------------------------
+
+  // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
   oContexte.drawImage(oImageCredit, oCredit.x, oCredit.y, oCredit.width, oCredit.height);
   // console.log(bCreditXButtonOver);
@@ -48,6 +52,49 @@ function afficherCredit() {
     oImageButtonAfficherCredit.height,
   );
 }
+
+// if (etatJeu == "credit"){
+//   oContexte.font = "bold 35px pixel";
+//   oContexte.fillStyle = "#0f3f4a";
+//   oContexte.fillText("
+//     * TIM-EE du logo fait par Mélanie Caillol
+//     * TADAH! logo fait par Mélanie Caillol
+//     * TRISTE logo fait par Mélanie Caillol
+//     * RICH dessinée par Mélanie Caillol et rendu par ....
+//     * HAPPY logo fait par Mélanie Caillol
+//     * LUNETTES dessinée par Mélanie Caillol et rendu par Valérie....
+//     * COOL logo fait par Mélanie Caillol
+//     * CAMERA dessinée par logo Mélanie Caillol et rendu par ....
+//     * POKÉTIM logo fait par Maxym Aubin
+//     * NO AI logo fait par Justin Boissonneault
+//     * ARSON logo dessinée par Mélanie Caillol et vectorisé par Justin Boissonneault
+//     * ", oImageCredit.x + oImageCredit.width / 2, oImageCredit.y + 35);
+
+//   oContexte.textAlign = "center";
+//   oContexte.textBaseline = "top";
+
+// oContexte.font = "bold 20px pixel";
+// oContexte.fillStyle = "#0f3f4a";
+// oContexte.textAlign = "center";
+// oContexte.textBaseline = "top";
+
+// oContexte.fillText("TIM-EE du logo fait par Mélanie Caillol", oImageCredit.x + oImageCredit.width / 2, oImageCredit.y + 35);
+// oContexte.fillText("TIM-EE du logo fait par Mélanie Caillol", 0, 0);
+
+// const credits = [
+//   "* TIM-EE du logo fait par Mélanie Caillol",
+//   "* TADAH! logo fait par Mélanie Caillol",
+//   "* TRISTE logo fait par Mélanie Caillol",
+//   "* RICH dessinée par Mélanie Caillol et rendu par ...",
+//   "* HAPPY logo fait par Mélanie Caillol",
+//   "* LUNETTES dessinée par Mélanie Caillol et rendu par Valérie...",
+//   "* COOL logo fait par Mélanie Caillol",
+//   "* CAMERA dessinée par Mélanie Caillol et rendu par ...",
+//   "* POKÉTIM logo fait par Maxym Aubin",
+//   "* NO AI logo fait par Justin Boissonneault",
+//   "* ARSON logo dessinée par Mélanie Caillol et vectorisé par Justin Boissonneault"
+// ];
+
 // function treeCardsMove(){
 //     oContexte.fillStyle = "#356689";
 //   oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
