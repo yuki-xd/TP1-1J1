@@ -331,6 +331,19 @@ function reinitialiser() {
   oAudioBG.currentTime = 0;
 }
 
+function restart() {
+  oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+
+  essaiesPaires = 0;
+  minuteriePlayer = 0;
+  attentePaires = 0;
+  nNombrePaires = 0;
+  nNombreErreuresPaires = 0;
+  oAudioBG.currentTime = 0;
+
+  // init();
+}
+
 function boucleJeu() {
   //oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
   // console.log(etatJeu);
@@ -424,14 +437,38 @@ function clicCanvas(evenement) {
   // ===========================================================================
   else if (etatJeu == "jeu") {
     detectCarte(positionXCurseur, positionYCurseur);
+
+    // ===========================================================================
+    // QUAND ÉTAT JEU = JEU ++ RESTART CLICK --> RESTART JEU
+    // ===========================================================================
+    if (
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == true
+    ) {
+      bRestartButtonOver = false;
+      restart();
+      etatJeu = "jeu";
+      aListeCards = [];
+
+      initJeu();
+      afficherJeu();
+      CartePlacement();
+      CarteRandom();
+    }
   }
   // ===========================================================================
   // QUAND ÉTAT JEU = FIN --> RESET + INTRO
   // ===========================================================================
-  else if (etatJeu == "fin") {
-    reinitialiser();
-    etatJeu = "intro";
-  }
+  // else if (etatJeu == "fin") {
+  //   reinitialiser();
+  //   etatJeu = "intro";
+  // }
 }
 
 // function verifierCard(positionXCurseur, positionYCurseur) {
