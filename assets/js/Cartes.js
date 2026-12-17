@@ -1,7 +1,7 @@
 function CartePlacement() {
   // debugger;
   oCarte.x = 175;
-  oCarte.y = 150;
+  oCarte.y = 200;
 
   while (bPlaceCardsRow <= 6 && bPlaceCardsColumn <= 4) {
     if (bPlaceCardsRow <= 5) {
@@ -106,3 +106,5 @@ function CarteRandom() {
   // console.log(aListePositionCards2);
 }
 // console.log(carteRandom, CarteRandom);
+
+

@@ -1,6 +1,8 @@
 // =============================================================================
 // INIT JEU ==> 1 TIME WHEN CALLED
 // =============================================================================
+
+
 function initJeu() {
   oContexte.fillStyle = "#356689";
   oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
@@ -45,7 +47,7 @@ function detectCarte(positionXCurseur, positionYCurseur) {
       if (aListeCardsTurn.length === 2) {
         setTimeout(turnBackCards, 1500);
         console.log(aListeCardsTurn);
-
+        essaiesPaires++;
         // nCarteTourne = 0;
       }
     }
@@ -84,8 +86,41 @@ function afficherJeu() {
   // CarteRandom();
 
   dessinerTitre();
-  dessinerTemps();
+  dessinerEssaies();
   dessinerPaires();
+
+  // if (
+  //   etatJeu == "jeu" &&
+  //   verifierCollisions(
+  //     positionXCurseur,
+  //     positionYCurseur,
+  //     oImageButtonRestart.x,
+  //     oImageButtonRestart.y,
+  //     oImageButtonRestart.width,
+  //     oImageButtonRestart.height,
+  //   ) == true
+  // ) {
+  //   bRestartButtonOver = true;
+  // } else if (
+  //   etatJeu == "jeu" &&
+  //   verifierCollisions(
+  //     positionXCurseur,
+  //     positionYCurseur,
+  //     oImageButtonRestart.x,
+  //     oImageButtonRestart.y,
+  //     oImageButtonRestart.width,
+  //     oImageButtonRestart.height,
+  //   ) == false
+  // ) {
+  //   bRestartButtonOver = false;
+  // }
+
+  if (bRestartButtonOver == true) {
+    oImageButtonRestart.image.src = oImageButtonRestart.srcHover;
+  } else {
+    oImageButtonRestart.image.src = oImageButtonRestart.src;
+  }
+  oContexte.drawImage(oImageButtonRestart.image, oImageButtonRestart.x, oImageButtonRestart.y, oImageButtonRestart.width, oImageButtonRestart.height);
 
   // ===========================================================================
   // PLACE CARDS
@@ -231,11 +266,11 @@ function afficherJeu() {
 // FUNCTIONS
 // =============================================================================
 
-function dessinerTemps() {
+function dessinerEssaies() {
   oContexte.font = "25px OCR";
   oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "left";
-  oContexte.fillText("Temps: " + Math.floor(minuterieJeu), 100, 50);
+  oContexte.fillText("Essaies: " + Math.floor(essaiesPaires), 250, 100);
 }
 
 function dessinerPaires() {
@@ -244,16 +279,16 @@ function dessinerPaires() {
   oContexte.textAlign = "right";
   // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
 
-  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 100, 50);
+  oContexte.fillText("Paires: " + nNombrePaires, nLargeurCanvas - 250, 100);
 }
 function dessinerTitre() {
-  oContexte.font = "bold 50px pixel";
-  oContexte.fillStyle = "goldenrod";
+  // oContexte.font = "bold 50px pixel";
+  // oContexte.fillStyle = "goldenrod";
   oContexte.textAlign = "center";
-  oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
-  oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
+  // oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
+  // oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
 
-  oContexte.drawImage(oImageLogoTexte.image, oImageLogoTexte.x, oImageLogoTexte.y, oImageLogoTexte.width, oImageLogoTexte.height);
+  oContexte.drawImage(oImageLogoTexte.image, oImageLogoTexte.x, oImageLogoTexte.y + 20, oImageLogoTexte.width, oImageLogoTexte.height);
 }
 // function dessinerImageBack() {
 //   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);

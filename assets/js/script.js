@@ -182,6 +182,21 @@ let oImageButtonCredit = {
 };
 oImageButtonCredit.image.src = oImageButtonCredit.src;
 
+let oImageButtonRestartHover = new Image();
+oImageButtonRestartHover.src = "./assets/images/Button-carré-restart_hover.svg";
+
+let oImageButtonRestart = {
+  image: new Image(),
+  src: "./assets/images/Button-carré-restart.svg",
+  srcHover: "./assets/images/Button-carré-restart_hover.svg",
+  x: 1125,
+  y: 50,
+  width: 100,
+  height: 100,
+};
+// oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
+oImageButtonRestart.image.src = oImageButtonRestart.src;
+
 let oImageButtonAfficherCreditHover = new Image();
 oImageButtonAfficherCreditHover.src = "./assets/images/Button-Carré_hover.svg";
 let oImageButtonAfficherCredit = {
@@ -290,7 +305,7 @@ oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
 //
 // =============================================================================
 
-let minuterieJeu; // Temps restant pour le joueur
+let essaiesPaires;
 let minuteriePlayer;
 // let nAttemps;
 // let attentePaires; // Temps d'attente
@@ -308,7 +323,7 @@ function init() {
 }
 
 function reinitialiser() {
-  minuterieJeu = 0;
+  essaiesPaires = 0;
   minuteriePlayer = 0;
   attentePaires = 0;
   nNombrePaires = 0;
@@ -344,7 +359,7 @@ function clicCanvas(evenement) {
   // =============================================================================
   if (etatJeu == "intro") {
     // -------------------------------------------------------------------------
-    // SI COLLISION AVEC CLIQUEZ POUR COMMENCER --> TUTO
+    // SI COLLISION AVEC CLIQUEZ POUR COMMENCER --> JEU
     // -------------------------------------------------------------------------
     if (
       verifierCollisions(
@@ -356,7 +371,9 @@ function clicCanvas(evenement) {
         oImageButtonIntro.height,
       ) == true
     ) {
-      etatJeu = "tuto";
+      etatJeu = "jeu";
+      oAudioBG.play();
+      initJeu();
     }
     // -------------------------------------------------------------------------
     // SI COLLISION AVEC BOUTTON CRÉDIT --> CRÉDIT
@@ -397,11 +414,11 @@ function clicCanvas(evenement) {
   // ===========================================================================
   // QUAND ÉTAT JEU = TUTO --> JEU
   // ===========================================================================
-  else if (etatJeu == "tuto") {
-    etatJeu = "jeu";
-    oAudioBG.play();
-    initJeu();
-  }
+  // else if (etatJeu == "tuto") {
+  //   etatJeu = "jeu";
+  //   oAudioBG.play();
+  //   initJeu();
+  // }
   // ===========================================================================
   // QUAND ÉTAT JEU = JEU
   // ===========================================================================

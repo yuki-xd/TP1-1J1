@@ -12,6 +12,9 @@ let bIntroButtonOver = false;
 let bCreditButtonOver = false;
 let bCreditXButtonOver = false;
 
+let bRestartButtonOver = false;
+
+
 let bTimeeOver = false;
 let bPositionLogo = false;
 let bPositionEarL = false;
@@ -21,6 +24,9 @@ function titledraw() {
   oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
 }
 
+// =============================================================================
+// MOUSEMOVE EVENEMENT
+// =============================================================================
 function mouseMove(evenement) {
   let positionXCurseur = evenement.offsetX;
   let positionYCurseur = evenement.offsetY;
@@ -116,7 +122,37 @@ function mouseMove(evenement) {
   ) {
     bTimeeOver = false;
   }
+
+  // -----------------------------------------------------------------------------
+
+  if (
+    etatJeu == "jeu" &&
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oImageButtonRestart.x,
+      oImageButtonRestart.y,
+      oImageButtonRestart.width,
+      oImageButtonRestart.height,
+    ) == true
+  ) {
+    bRestartButtonOver = true;
+  } else if (
+    etatJeu == "jeu" &&
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oImageButtonRestart.x,
+      oImageButtonRestart.y,
+      oImageButtonRestart.width,
+      oImageButtonRestart.height,
+    ) == false
+  ) {
+    bRestartButtonOver = false;
+  }
 }
+// =============================================================================
+
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
@@ -124,7 +160,6 @@ function afficherIntro() {
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGIntro, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
-
 
   // ===========================================================================
   // BOUTTON
@@ -137,7 +172,7 @@ function afficherIntro() {
   }
   oContexte.drawImage(oImageButtonCredit.image, oImageButtonCredit.x, oImageButtonCredit.y, oImageButtonCredit.width, oImageButtonCredit.height);
 
-// -----------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------
 
   if (bIntroButtonOver == true) {
     oImageButtonIntro.image.src = oImageButtonIntro.srcHover;
@@ -216,8 +251,4 @@ function afficherIntro() {
       bPositionEarR = false;
     }
   }
-
 }
-
-
-
