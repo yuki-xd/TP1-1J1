@@ -459,7 +459,7 @@ function clicCanvas(evenement) {
       initJeu();
       afficherJeu();
       CartePlacement();
-      CarteRandom();
+      // CarteRandom();
     }
   }
   // ===========================================================================

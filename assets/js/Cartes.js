@@ -70,10 +70,10 @@ let aListeCardsBase = [
   { name: "tadah-bug", image: new Image(), src: "./assets/images/tadah-bug_TIM-EE.webp" },
   { name: "tadah-bug", image: new Image(), src: "./assets/images/tadah-bug_TIM-EE.webp" },
 ];
+
 for (let i = 0; i < aListeCardsBase.length; i++) {
   aListeCardsBase[i].image.src = aListeCardsBase[i].src;
   // console.log(aListeCardsBase[i].image);
-  
 }
 console.log(aListeCardsBase);
 
@@ -106,5 +106,3 @@ function CarteRandom() {
   // console.log(aListePositionCards2);
 }
 // console.log(carteRandom, CarteRandom);
-
-
