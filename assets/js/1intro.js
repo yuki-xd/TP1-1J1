@@ -28,13 +28,22 @@ function titledraw() {
     oIntroLogo.height,
   );
 }
+//========================================================================
+//                     MOUSEMOVE EVENEMENT HOVER
+//------------------------------------------------------------------------
 
-// =============================================================================
-// MOUSEMOVE EVENEMENT
-// =============================================================================
+//------------------------------------------------------------------------
+
+
 function mouseMove(evenement) {
   let positionXCurseur = evenement.offsetX;
   let positionYCurseur = evenement.offsetY;
+
+  //------------------------------------------------------
+  //? SI étatJeu = INTRO + Collision Boutton Intro
+  //------------------------------------------------------
+
+  //* HOVER (cliquez pour commencer) --> return true
   if (
     etatJeu == "intro" &&
     verifierCollisions(
@@ -47,7 +56,10 @@ function mouseMove(evenement) {
     ) == true
   ) {
     bIntroButtonOver = true;
-  } else if (
+  }
+
+  //! HOVER (cliquez pour commencer) --> return false
+  else if (
     etatJeu == "intro" &&
     verifierCollisions(
       positionXCurseur,
@@ -60,7 +72,11 @@ function mouseMove(evenement) {
   ) {
     bIntroButtonOver = false;
   }
-  // ---------------------------------------------------------------------------
+  //------------------------------------------------------
+  //? SI étatJeu = INTRO + Collision Boutton Crédit
+  //------------------------------------------------------
+
+  //* HOVER (Credit) --> return true
   if (
     etatJeu == "intro" &&
     verifierCollisions(
@@ -73,7 +89,10 @@ function mouseMove(evenement) {
     ) == true
   ) {
     bCreditButtonOver = true;
-  } else if (
+  }
+
+  //! HOVER (Credit) --> return false
+  else if (
     etatJeu == "intro" &&
     verifierCollisions(
       positionXCurseur,
@@ -87,8 +106,11 @@ function mouseMove(evenement) {
     bCreditButtonOver = false;
   }
 
-  // -----------------------------------------------------------------------------
+  //-----------------------------------------------------------
+  //? SI étatJeu = CREDIT + Collision Boutton Afficher Crédit
+  //-----------------------------------------------------------
 
+  //* HOVER (Afficher Credit) --> return true
   if (
     etatJeu == "credit" &&
     verifierCollisions(
@@ -101,7 +123,10 @@ function mouseMove(evenement) {
     ) == true
   ) {
     bCreditXButtonOver = true;
-  } else if (
+  }
+
+  //! HOVER (Afficher Credit) --> return false
+  else if (
     etatJeu == "credit" &&
     verifierCollisions(
       positionXCurseur,
@@ -114,8 +139,12 @@ function mouseMove(evenement) {
   ) {
     bCreditXButtonOver = false;
   }
-  // ---------------------------------------------------------------------------
-
+  //------------------------------------------------------
+  //? SI étatJeu = Credit + Collision Boutton Afficher Crédit
+  //------------------------------------------------------
+  
+  
+    //* HOVER (Credit) --> return true
   if (
     etatJeu == "intro" &&
     verifierCollisions(
@@ -128,7 +157,10 @@ function mouseMove(evenement) {
     ) == true
   ) {
     bTimeeOver = true;
-  } else if (
+  } 
+
+  //! HOVER (Credit) --> return false
+  else if (
     etatJeu == "intro" &&
     verifierCollisions(
       positionXCurseur,
@@ -142,8 +174,11 @@ function mouseMove(evenement) {
     bTimeeOver = false;
   }
 
-  // -----------------------------------------------------------------------------
-
+  //------------------------------------------------------
+  //?
+  //------------------------------------------------------
+  
+    //* HOVER (Credit) --> return true
   if (
     (etatJeu == "jeu" &&
       verifierCollisions(
@@ -165,7 +200,10 @@ function mouseMove(evenement) {
       ) == true)
   ) {
     bRestartButtonOver = true;
-  } else if (
+  } 
+  
+  //! HOVER (Credit) --> return false
+  else if (
     (etatJeu == "jeu" &&
       verifierCollisions(
         positionXCurseur,
@@ -188,7 +226,8 @@ function mouseMove(evenement) {
     bRestartButtonOver = false;
   }
 }
-// =============================================================================
+
+//========================================================================**/
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
