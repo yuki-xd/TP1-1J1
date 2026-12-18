@@ -57,9 +57,9 @@ let oIntroLogoEarR = {
 
 let oCredit = {
   x: 225,
-  y: 75,
-  width: 850,
-  height: 750,
+  y: 40,
+  width: 880,
+  height: 830,
 };
 
 // let oIntroLogoFace1 = {
@@ -203,8 +203,8 @@ let oImageButtonAfficherCredit = {
   image: new Image(),
   src: "./assets/images/Button-Carré.svg",
   srcHover: "./assets/images/Button-Carré_hover.svg",
-  x: 985,
-  y: 50,
+  x: 1000,
+  y: 30,
   width: 100,
   height: 100,
 };
