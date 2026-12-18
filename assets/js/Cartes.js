@@ -29,8 +29,6 @@ function CartePlacement() {
 
   bPlaceCardsColumn = 0;
   bPlaceCardsRow = 0;
-
-  // oContexte.drawImage(oImageTimEEBean, 175, 150, 150, 150);
 }
 
 let aListeCardsBase = [
@@ -77,18 +75,11 @@ for (let i = 0; i < aListeCardsBase.length; i++) {
 }
 console.log(aListeCardsBase);
 
+
 let aListeCards = aListeCardsBase;
-
-// console.log(aListeCardsRandom);
-
-let cardA = -1;
-let cardB = -1;
-
-let bAttentePaires; // Temps d'attente
 let nAttempts = 0;
 let nNombrePaires = 0; // Nombre de paires collectées par le joueur
 
-// let carteRandom;
 function CarteRandom() {
   for (let i = 0; i < aListePositionCards2.length; i++) {
     let nRandomCard = Math.floor(Math.random() * aListeCards.length);
@@ -98,11 +89,23 @@ function CarteRandom() {
 
     aListeCards.splice(nRandomCard, 1);
 
-    // oContexte.drawImage(aListePositionCards2[i].image, aListePositionCards2[i].posX, aListePositionCards2[i].posY, oCarte.width, oCarte.height);
+        // oContexte.drawImage(aListePositionCards2[i].image, aListePositionCards2[i].posX, aListePositionCards2[i].posY, oCarte.width, oCarte.height);
+
   }
 
-  // console.log(aListeCards);
+    // console.log(aListeCards);
 
   // console.log(aListePositionCards2);
 }
 // console.log(carteRandom, CarteRandom);
+
+
+
+
+
+
+// function restartCards(){
+//  bAttentePaires; // Temps d'attente
+//  nAttempts = 0;
+//  nNombrePaires = 0; // Nombre de paires collectées par le joueur
+// }

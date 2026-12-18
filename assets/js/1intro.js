@@ -8,12 +8,11 @@
 
 let bPositionCardIntro1 = false;
 let bButton1 = false;
+
 let bIntroButtonOver = false;
 let bCreditButtonOver = false;
 let bCreditXButtonOver = false;
-
 let bRestartButtonOver = false;
-
 
 let bTimeeOver = false;
 let bPositionLogo = false;

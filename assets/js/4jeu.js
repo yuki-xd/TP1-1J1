@@ -9,6 +9,8 @@ function initJeu() {
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGJeu, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
+    
+  // restartCards();
 
   CartePlacement();
   CarteRandom();
@@ -16,6 +18,7 @@ function initJeu() {
 
 let aListeCardsTurn = [];
 // let nCarteTourne = 0;
+
 function detectCarte(positionXCurseur, positionYCurseur) {
   for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
     if (
@@ -44,7 +47,11 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 
       aListeCardsTurn.push(nPositionInList);
 
-      if (aListeCardsTurn.length === 2) {
+      if (aListeCardsTurn.length === 2 && aListePositionCards2[aListeCardsTurn[0]].cardName === aListePositionCards2[aListeCardsTurn[1]].cardName){
+        setTimeout(turnBackCards, 500);
+        essaiesPaires++;
+      }
+      else if (aListeCardsTurn.length === 2) {
         setTimeout(turnBackCards, 1500);
         console.log(aListeCardsTurn);
         essaiesPaires++;
@@ -53,6 +60,7 @@ function detectCarte(positionXCurseur, positionYCurseur) {
     }
   }
 }
+
 function turnBackCards() {
   if (aListePositionCards2[aListeCardsTurn[0]].cardName === aListePositionCards2[aListeCardsTurn[1]].cardName) {
     nNombrePaires++;

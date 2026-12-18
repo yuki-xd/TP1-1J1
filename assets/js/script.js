@@ -306,7 +306,6 @@ oAudioFlipCard.src = "./assets/audio/flipcard.mp3";
 // =============================================================================
 
 let essaiesPaires;
-let minuteriePlayer;
 // let nAttemps;
 // let attentePaires; // Temps d'attente
 // let nNombrePaires; // Nombre de paires collectées par le joueur
@@ -324,7 +323,7 @@ function init() {
 
 function reinitialiser() {
   essaiesPaires = 0;
-  minuteriePlayer = 0;
+    minuteriePlayer = 0;
   attentePaires = 0;
   nNombrePaires = 0;
   nNombreErreuresPaires = 0;
@@ -332,7 +331,7 @@ function reinitialiser() {
 }
 
 function restart() {
-  oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
+  // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
 
   essaiesPaires = 0;
   minuteriePlayer = 0;
@@ -436,6 +435,7 @@ function clicCanvas(evenement) {
   // QUAND ÉTAT JEU = JEU
   // ===========================================================================
   else if (etatJeu == "jeu") {
+
     detectCarte(positionXCurseur, positionYCurseur);
 
     // ===========================================================================
@@ -454,18 +454,28 @@ function clicCanvas(evenement) {
       bRestartButtonOver = false;
       restart();
       etatJeu = "jeu";
-      aListeCards = [];
+      // aListeCards = [];
 
       initJeu();
+      // restartCards();
       afficherJeu();
-      CartePlacement();
+
+      // CartePlacement();
       // CarteRandom();
     }
+  }
+  // ===========================================================================
+  // QUAND ÉTAT JEU = FIN --­> RESTART
+  // ===========================================================================
+
+  if (nNombrePaires == 12){
+    etatJeu = "fin";
   }
   // ===========================================================================
   // QUAND ÉTAT JEU = FIN --> RESET + INTRO
   // ===========================================================================
   // else if (etatJeu == "fin") {
+  //   afficherFin();
   //   reinitialiser();
   //   etatJeu = "intro";
   // }

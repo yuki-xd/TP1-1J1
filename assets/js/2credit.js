@@ -59,74 +59,74 @@ function afficherCredit() {
 
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 110);
+  oContexte.fillText(">", 290, 130);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("TIM-EE du logo fait par Mélanie Caillol", 325, 110);
+  oContexte.fillText("TIM-EE du logo fait par Mélanie Caillol", 325, 130);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 160);
+  oContexte.fillText(">", 290, 180);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("TADAH! logo fait par Mélanie Caillol", 325, 160);
+  oContexte.fillText("TADAH! logo fait par Mélanie Caillol", 325, 180);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 210);
+  oContexte.fillText(">", 290, 230);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("TRISTE logo fait par Mélanie Caillol", 325, 210);
+  oContexte.fillText("TRISTE logo fait par Mélanie Caillol", 325, 230);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 260);
+  oContexte.fillText(">", 290, 280);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("RICH dessinée par Mélanie Caillol et rendu", 325, 260);
-  oContexte.fillText("par Alicia Sau", 350, 300);
+  oContexte.fillText("RICH dessinée par Mélanie Caillol et rendu", 325, 280);
+  oContexte.fillText("par Alicia Sau", 350, 320);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 350);
+  oContexte.fillText(">", 290, 370);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("HAPPY logo fait par Mélanie Caillol", 325, 350);
+  oContexte.fillText("HAPPY logo fait par Mélanie Caillol", 325, 370);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 400);
+  oContexte.fillText(">", 290, 420);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("LUNETTES dessinée par Mélanie Caillol et rendu", 325, 400);
-  oContexte.fillText("par Valérie Therrien", 350, 440);
+  oContexte.fillText("LUNETTES dessinée par Mélanie Caillol et rendu", 325, 420);
+  oContexte.fillText("par Valérie Therrien", 350, 460);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 490);
+  oContexte.fillText(">", 290, 510);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("COOL logo fait par Mélanie Caillol", 325, 490);
+  oContexte.fillText("COOL logo fait par Mélanie Caillol", 325, 510);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 540);
+  oContexte.fillText(">", 290, 560);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("CAMERA dessinée par Mélanie Caillol et rendu", 325, 540);
-  oContexte.fillText("par Alicia Sau", 350, 580);
+  oContexte.fillText("CAMERA dessinée par Mélanie Caillol et rendu", 325, 560);
+  oContexte.fillText("par Alicia Sau", 350, 600);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 630);
+  oContexte.fillText(">", 290, 650);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("POKÉTIM logo fait par Maxym Aubin", 325, 630);
+  oContexte.fillText("POKÉTIM logo fait par Maxym Aubin", 325, 650);
+  // =============================================================================
+  // oContexte.font = "bold 45px pixel";
+  // oContexte.fillText(">", 290, 680);
+  // -----------------------------------------------------------------------------
+  // oContexte.font = "bold 35px pixel";
+  // oContexte.fillText("NO AI logo fait par Justin Boissonneault", 325, 680);
   // =============================================================================
   oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 680);
+  oContexte.fillText(">", 290, 700);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("NO AI logo fait par Justin Boissonneault", 325, 680);
-  // =============================================================================
-  oContexte.font = "bold 45px pixel";
-  oContexte.fillText(">", 290, 730);
-  // -----------------------------------------------------------------------------
-  oContexte.font = "bold 35px pixel";
-  oContexte.fillText("ARSON logo dessinée par Mélanie Caillol et", 325, 730);
-  oContexte.fillText("vectorisé par Justin Boissonneault", 350, 770);
+  oContexte.fillText("ARSON logo dessinée par Mélanie Caillol et", 325, 700);
+  oContexte.fillText("vectorisé par Justin Boissonneault", 350, 740);
   // =============================================================================
 }
 
