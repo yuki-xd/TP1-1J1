@@ -2,14 +2,13 @@
 // INIT JEU ==> 1 TIME WHEN CALLED
 // =============================================================================
 
-
 function initJeu() {
   oContexte.fillStyle = "#356689";
   oContexte.fillRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
   oContexte.globalAlpha = 0.1;
   oContexte.drawImage(oImageBGJeu, 0, 0, nLargeurCanvas, nHauteurCanvas);
   oContexte.globalAlpha = 1;
-    
+
   // restartCards();
 
   CartePlacement();
@@ -20,7 +19,11 @@ let aListeCardsTurn = [];
 // let nCarteTourne = 0;
 
 function detectCarte(positionXCurseur, positionYCurseur) {
-  for (let nPositionInList = 0; nPositionInList < aListePositionCards2.length; nPositionInList++) {
+  for (
+    let nPositionInList = 0;
+    nPositionInList < aListePositionCards2.length;
+    nPositionInList++
+  ) {
     if (
       verifierCollisions(
         positionXCurseur,
@@ -47,11 +50,14 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 
       aListeCardsTurn.push(nPositionInList);
 
-      if (aListeCardsTurn.length === 2 && aListePositionCards2[aListeCardsTurn[0]].cardName === aListePositionCards2[aListeCardsTurn[1]].cardName){
+      if (
+        aListeCardsTurn.length === 2 &&
+        aListePositionCards2[aListeCardsTurn[0]].cardName ===
+          aListePositionCards2[aListeCardsTurn[1]].cardName
+      ) {
         setTimeout(turnBackCards, 500);
         essaiesPaires++;
-      }
-      else if (aListeCardsTurn.length === 2) {
+      } else if (aListeCardsTurn.length === 2) {
         setTimeout(turnBackCards, 1500);
         console.log(aListeCardsTurn);
         essaiesPaires++;
@@ -62,7 +68,10 @@ function detectCarte(positionXCurseur, positionYCurseur) {
 }
 
 function turnBackCards() {
-  if (aListePositionCards2[aListeCardsTurn[0]].cardName === aListePositionCards2[aListeCardsTurn[1]].cardName) {
+  if (
+    aListePositionCards2[aListeCardsTurn[0]].cardName ===
+    aListePositionCards2[aListeCardsTurn[1]].cardName
+  ) {
     nNombrePaires++;
   } else {
     for (let i = 0; i < aListeCardsTurn.length; i++) {
@@ -78,6 +87,9 @@ function turnBackCards() {
   }
   aListeCardsTurn = [];
   // console.log(aListePositionCards2[aListeCardsTurn]);
+  if (nNombrePaires == 12) {
+    etatJeu = "fin";
+  }
 }
 // =============================================================================
 // AFFICHER JEU ==> KEEP REFRESH
@@ -128,7 +140,13 @@ function afficherJeu() {
   } else {
     oImageButtonRestart.image.src = oImageButtonRestart.src;
   }
-  oContexte.drawImage(oImageButtonRestart.image, oImageButtonRestart.x, oImageButtonRestart.y, oImageButtonRestart.width, oImageButtonRestart.height);
+  oContexte.drawImage(
+    oImageButtonRestart.image,
+    oImageButtonRestart.x,
+    oImageButtonRestart.y,
+    oImageButtonRestart.width,
+    oImageButtonRestart.height,
+  );
 
   // ===========================================================================
   // PLACE CARDS
@@ -296,7 +314,13 @@ function dessinerTitre() {
   // oContexte.fillText("Match the", nLargeurCanvas - 650, 20);
   // oContexte.fillText("TIM-EE!", nLargeurCanvas - 650, 70);
 
-  oContexte.drawImage(oImageLogoTexte.image, oImageLogoTexte.x, oImageLogoTexte.y + 20, oImageLogoTexte.width, oImageLogoTexte.height);
+  oContexte.drawImage(
+    oImageLogoTexte.image,
+    oImageLogoTexte.x,
+    oImageLogoTexte.y + 20,
+    oImageLogoTexte.width,
+    oImageLogoTexte.height,
+  );
 }
 // function dessinerImageBack() {
 //   oContexte.drawImage(oImageBackCard, oCarte.x + 160 * bPlaceCardsRow, oCarte.y + 160 * bPlaceCardsColumn, oCarte.width, oCarte.height);

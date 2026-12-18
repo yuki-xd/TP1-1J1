@@ -20,7 +20,13 @@ let bPositionEarL = false;
 let bPositionEarR = false;
 
 function titledraw() {
-  oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+  oContexte.drawImage(
+    oImageLogo,
+    oIntroLogo.x,
+    oIntroLogo.y,
+    oIntroLogo.width,
+    oIntroLogo.height,
+  );
 }
 
 // =============================================================================
@@ -112,12 +118,26 @@ function mouseMove(evenement) {
 
   if (
     etatJeu == "intro" &&
-    verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == true
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oIntroLogo.x,
+      oIntroLogo.y,
+      oIntroLogo.width,
+      oIntroLogo.height,
+    ) == true
   ) {
     bTimeeOver = true;
   } else if (
     etatJeu == "intro" &&
-    verifierCollisions(positionXCurseur, positionYCurseur, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height) == false
+    verifierCollisions(
+      positionXCurseur,
+      positionYCurseur,
+      oIntroLogo.x,
+      oIntroLogo.y,
+      oIntroLogo.width,
+      oIntroLogo.height,
+    ) == false
   ) {
     bTimeeOver = false;
   }
@@ -125,33 +145,50 @@ function mouseMove(evenement) {
   // -----------------------------------------------------------------------------
 
   if (
-    etatJeu == "jeu" &&
-    verifierCollisions(
-      positionXCurseur,
-      positionYCurseur,
-      oImageButtonRestart.x,
-      oImageButtonRestart.y,
-      oImageButtonRestart.width,
-      oImageButtonRestart.height,
-    ) == true
+    (etatJeu == "jeu" &&
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == true) ||
+    (etatJeu == "fin" &&
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == true)
   ) {
     bRestartButtonOver = true;
   } else if (
-    etatJeu == "jeu" &&
-    verifierCollisions(
-      positionXCurseur,
-      positionYCurseur,
-      oImageButtonRestart.x,
-      oImageButtonRestart.y,
-      oImageButtonRestart.width,
-      oImageButtonRestart.height,
-    ) == false
+    (etatJeu == "jeu" &&
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == false) ||
+    (etatJeu == "fin" &&
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == false)
   ) {
     bRestartButtonOver = false;
   }
 }
 // =============================================================================
-
 
 function afficherIntro() {
   oContexte.fillStyle = "#356689";
@@ -169,7 +206,13 @@ function afficherIntro() {
   } else {
     oImageButtonCredit.image.src = oImageButtonCredit.src;
   }
-  oContexte.drawImage(oImageButtonCredit.image, oImageButtonCredit.x, oImageButtonCredit.y, oImageButtonCredit.width, oImageButtonCredit.height);
+  oContexte.drawImage(
+    oImageButtonCredit.image,
+    oImageButtonCredit.x,
+    oImageButtonCredit.y,
+    oImageButtonCredit.width,
+    oImageButtonCredit.height,
+  );
 
   // -----------------------------------------------------------------------------
 
@@ -184,8 +227,18 @@ function afficherIntro() {
     oContexte.font = "bold 35px pixel";
     oContexte.fillStyle = "#0f3f4a";
   }
-  oContexte.drawImage(oImageButtonIntro.image, oImageButtonIntro.x, oImageButtonIntro.y, oImageButtonIntro.width, oImageButtonIntro.height);
-  oContexte.fillText("Cliquez pour commencer", oImageButtonIntro.x + oImageButtonIntro.width / 2, oImageButtonIntro.y + 35);
+  oContexte.drawImage(
+    oImageButtonIntro.image,
+    oImageButtonIntro.x,
+    oImageButtonIntro.y,
+    oImageButtonIntro.width,
+    oImageButtonIntro.height,
+  );
+  oContexte.fillText(
+    "Cliquez pour commencer",
+    oImageButtonIntro.x + oImageButtonIntro.width / 2,
+    oImageButtonIntro.y + 35,
+  );
   oContexte.textAlign = "center";
   oContexte.textBaseline = "top";
 
@@ -200,13 +253,37 @@ function afficherIntro() {
   // =============================================================================
   DrawTextFunny();
 
-  oContexte.drawImage(oImageLogoEarL, oIntroLogoEarL.x, oIntroLogoEarL.y, oIntroLogoEarL.width, oIntroLogoEarL.height);
-  oContexte.drawImage(oImageLogoEarR, oIntroLogoEarR.x, oIntroLogoEarR.y, oIntroLogoEarR.width, oIntroLogoEarR.height);
+  oContexte.drawImage(
+    oImageLogoEarL,
+    oIntroLogoEarL.x,
+    oIntroLogoEarL.y,
+    oIntroLogoEarL.width,
+    oIntroLogoEarL.height,
+  );
+  oContexte.drawImage(
+    oImageLogoEarR,
+    oIntroLogoEarR.x,
+    oIntroLogoEarR.y,
+    oIntroLogoEarR.width,
+    oIntroLogoEarR.height,
+  );
 
   if (bTimeeOver == true) {
-    oContexte.drawImage(oImageLogo2, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+    oContexte.drawImage(
+      oImageLogo2,
+      oIntroLogo.x,
+      oIntroLogo.y,
+      oIntroLogo.width,
+      oIntroLogo.height,
+    );
   } else {
-    oContexte.drawImage(oImageLogo, oIntroLogo.x, oIntroLogo.y, oIntroLogo.width, oIntroLogo.height);
+    oContexte.drawImage(
+      oImageLogo,
+      oIntroLogo.x,
+      oIntroLogo.y,
+      oIntroLogo.width,
+      oIntroLogo.height,
+    );
   }
 
   if (oIntroLogo.y < 90 && !bPositionLogo) {

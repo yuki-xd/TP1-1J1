@@ -37,7 +37,13 @@ function afficherCredit() {
 
   // ---------------------------------------------------------------------------
   // ---------------------------------------------------------------------------
-  oContexte.drawImage(oImageCredit, oCredit.x, oCredit.y, oCredit.width, oCredit.height);
+  oContexte.drawImage(
+    oImageCredit,
+    oCredit.x,
+    oCredit.y,
+    oCredit.width,
+    oCredit.height,
+  );
   // console.log(bCreditXButtonOver);
   if (bCreditXButtonOver == true) {
     oImageButtonAfficherCredit.image.src = oImageButtonAfficherCredit.srcHover;
@@ -93,7 +99,11 @@ function afficherCredit() {
   oContexte.fillText(">", 290, 420);
   // -----------------------------------------------------------------------------
   oContexte.font = "bold 35px pixel";
-  oContexte.fillText("LUNETTES dessinée par Mélanie Caillol et rendu", 325, 420);
+  oContexte.fillText(
+    "LUNETTES dessinée par Mélanie Caillol et rendu",
+    325,
+    420,
+  );
   oContexte.fillText("par Valérie Therrien", 350, 460);
   // =============================================================================
   oContexte.font = "bold 45px pixel";

@@ -156,7 +156,8 @@ oImageVtuber.src = "./assets/images/Intro_Texte_Vtuberr.webp";
 // oImageIntroButton1.src = "./assets/images/Button-Cliquez_pour_commencer.svg";
 
 let oImageButtonIntroHover = new Image();
-oImageButtonIntroHover.src = "./assets/images/Button-Cliquez_pour_commencer1_hover.svg";
+oImageButtonIntroHover.src =
+  "./assets/images/Button-Cliquez_pour_commencer1_hover.svg";
 let oImageButtonIntro = {
   image: new Image(),
   src: "./assets/images/Button-Cliquez_pour_commencer1.svg",
@@ -323,7 +324,7 @@ function init() {
 
 function reinitialiser() {
   essaiesPaires = 0;
-    minuteriePlayer = 0;
+  minuteriePlayer = 0;
   attentePaires = 0;
   nNombrePaires = 0;
   nNombreErreuresPaires = 0;
@@ -331,6 +332,7 @@ function reinitialiser() {
 }
 
 function restart() {
+  debugger;
   // oContexte.clearRect(0, 0, oCanvasHTML.width, oCanvasHTML.height);
 
   essaiesPaires = 0;
@@ -339,6 +341,152 @@ function restart() {
   nNombrePaires = 0;
   nNombreErreuresPaires = 0;
   oAudioBG.currentTime = 0;
+
+  aListePositionCards2 = [];
+
+  let aListeCardsBase = [
+    {
+      name: "bean",
+      image: new Image(),
+      src: "./assets/images/Bean_TIM-EE no background.webp",
+    },
+    {
+      name: "bean",
+      image: new Image(),
+      src: "./assets/images/Bean_TIM-EE no background.webp",
+    },
+
+    { name: "cam", image: new Image(), src: "./assets/images/cam_TIM-EE.webp" },
+    { name: "cam", image: new Image(), src: "./assets/images/cam_TIM-EE.webp" },
+
+    {
+      name: "cool",
+      image: new Image(),
+      src: "./assets/images/cool_TIM-EE.webp",
+    },
+    {
+      name: "cool",
+      image: new Image(),
+      src: "./assets/images/cool_TIM-EE.webp",
+    },
+
+    {
+      name: "crochet",
+      image: new Image(),
+      src: "./assets/images/crochet-sticker_TIM-EE.webp",
+    },
+    {
+      name: "crochet",
+      image: new Image(),
+      src: "./assets/images/crochet-sticker_TIM-EE.webp",
+    },
+
+    {
+      name: "glasses",
+      image: new Image(),
+      src: "./assets/images/glasses_TIM-EE.webp",
+    },
+    {
+      name: "glasses",
+      image: new Image(),
+      src: "./assets/images/glasses_TIM-EE.webp",
+    },
+
+    {
+      name: "happy",
+      image: new Image(),
+      src: "./assets/images/happy_TIM-EE.webp",
+    },
+    {
+      name: "happy",
+      image: new Image(),
+      src: "./assets/images/happy_TIM-EE.webp",
+    },
+
+    {
+      name: "money",
+      image: new Image(),
+      src: "./assets/images/money_TIM-EE.webp",
+    },
+    {
+      name: "money",
+      image: new Image(),
+      src: "./assets/images/money_TIM-EE.webp",
+    },
+
+    {
+      name: "sadge",
+      image: new Image(),
+      src: "./assets/images/sadge_TIM-EE.webp",
+    },
+    {
+      name: "sadge",
+      image: new Image(),
+      src: "./assets/images/sadge_TIM-EE.webp",
+    },
+
+    {
+      name: "tadah",
+      image: new Image(),
+      src: "./assets/images/tadah_TIM-EE.webp",
+    },
+    {
+      name: "tadah",
+      image: new Image(),
+      src: "./assets/images/tadah_TIM-EE.webp",
+    },
+
+    {
+      name: "vid",
+      image: new Image(),
+      src: "./assets/images/TIM-EE VID-EE-O no background.webp",
+    },
+    {
+      name: "vid",
+      image: new Image(),
+      src: "./assets/images/TIM-EE VID-EE-O no background.webp",
+    },
+
+    {
+      name: "arson",
+      image: new Image(),
+      src: "./assets/images/TIM-EEarson.webp",
+    },
+    {
+      name: "arson",
+      image: new Image(),
+      src: "./assets/images/TIM-EEarson.webp",
+    },
+
+    {
+      name: "tadah-bug",
+      image: new Image(),
+      src: "./assets/images/tadah-bug_TIM-EE.webp",
+    },
+    {
+      name: "tadah-bug",
+      image: new Image(),
+      src: "./assets/images/tadah-bug_TIM-EE.webp",
+    },
+  ];
+
+  // for (let i = 0; i < aListeCardsBase.length; i++) {
+  //   aListeCardsBase[i].image.src = aListeCardsBase[i].src;
+  //   // console.log(aListeCardsBase[i].image);
+  // }
+  // console.log(aListePositionCards2);
+  for (let i = 0; i < aListeCardsBase.length; i++) {
+    aListeCardsBase[i].image.src = aListeCardsBase[i].src;
+    // console.log(aListeCardsBase[i].image);
+  }
+  // console.log(aListeCardsBase);
+  aListeCards = aListeCardsBase;
+  // console.log(aListeCards);
+
+  // turnBackCards();
+  CarteRandom();
+
+  // let aListeCardsTurn = [];
 
   // init();
 }
@@ -435,7 +583,6 @@ function clicCanvas(evenement) {
   // QUAND ÉTAT JEU = JEU
   // ===========================================================================
   else if (etatJeu == "jeu") {
-
     detectCarte(positionXCurseur, positionYCurseur);
 
     // ===========================================================================
@@ -452,25 +599,60 @@ function clicCanvas(evenement) {
       ) == true
     ) {
       bRestartButtonOver = false;
+      // restart();
+      // etatJeu = "jeu";
+      // // aListeCards = [];
+
+      // initJeu();
+      // // restartCards();
+      // afficherJeu();
+
+      // // CartePlacement();
+      // // CarteRandom();
+      aListeCards = [];
+      aListeCardsTurn = [];
+
       restart();
       etatJeu = "jeu";
-      // aListeCards = [];
-
       initJeu();
-      // restartCards();
       afficherJeu();
+    }
+  }
 
-      // CartePlacement();
-      // CarteRandom();
+  // ===========================================================================
+  // QUAND ÉTAT JEU = FIN ++ RESTART CLICK --> RESTART JEU
+  // ===========================================================================
+  if (etatJeu == "fin") {
+    detectCarte(positionXCurseur, positionYCurseur);
+    if (
+      verifierCollisions(
+        positionXCurseur,
+        positionYCurseur,
+        oImageButtonRestart.x,
+        oImageButtonRestart.y,
+        oImageButtonRestart.width,
+        oImageButtonRestart.height,
+      ) == true
+    ) {
+      bRestartButtonOver = false;
+      etatJeu = "jeu";
+
+      aListeCards = [];
+      aListeCardsTurn = [];
+
+      restart();
+      initJeu();
+      afficherJeu();
+      turnBackCards();
     }
   }
   // ===========================================================================
   // QUAND ÉTAT JEU = FIN --­> RESTART
   // ===========================================================================
 
-  if (nNombrePaires == 12){
-    etatJeu = "fin";
-  }
+  // if (nNombrePaires == 12){
+  //   etatJeu = "fin";
+  // }
   // ===========================================================================
   // QUAND ÉTAT JEU = FIN --> RESET + INTRO
   // ===========================================================================
@@ -490,12 +672,24 @@ function clicCanvas(evenement) {
 //   }
 // }
 
-function verifierCollisions(positionXCurseur, positionYCurseur, x, y, width, height) {
+function verifierCollisions(
+  positionXCurseur,
+  positionYCurseur,
+  x,
+  y,
+  width,
+  height,
+) {
   // oContexte.fillStyle = "#fff"
   // oContexte.fillRect(x, y, width, height)
   // debugger
 
-  if (positionXCurseur >= x && positionXCurseur <= x + width && positionYCurseur >= y && positionYCurseur <= y + height) {
+  if (
+    positionXCurseur >= x &&
+    positionXCurseur <= x + width &&
+    positionYCurseur >= y &&
+    positionYCurseur <= y + height
+  ) {
     // console.log("true");
     return true;
   } else {
